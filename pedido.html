@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es" class="header-solid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tu pedido | ELOHIM</title>
+  <meta name="description" content="Confirmación de tu pedido ELOHIM.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#00072d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header-footer.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <main id="main" data-order-page>
+
+    <!-- Pedido confirmado -->
+    <section class="section order" data-order-ok hidden>
+      <div class="container order__wrap">
+        <div class="order__check" aria-hidden="true"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg></div>
+        <span class="eyebrow">Pedido <span data-o-number></span></span>
+        <h1 class="order__title">¡Gracias, <span data-o-name></span>!</h1>
+        <p class="order__lead">Recibimos tu pedido. Te enviamos una confirmación a <strong data-o-email></strong> y te escribiremos por WhatsApp desde el <span data-wa-num></span> para confirmar disponibilidad, envío y pago.</p>
+
+        <div class="order__grid">
+          <div class="order__box">
+            <h3>Resumen</h3>
+            <div class="co-items" data-o-items></div>
+            <div class="summary__row"><span>Subtotal</span><span data-o-sub></span></div>
+            <div class="summary__row"><span>Envío</span><span data-o-ship></span></div>
+            <div class="summary__row summary__row--total"><span>Total</span><span data-o-total></span></div>
+            <div class="order__meta">
+              <div><small>Entrega</small><span data-o-delivery></span></div>
+              <div><small>Pago</small><span data-o-pay></span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="order__box order__box--bank" data-o-bank hidden>
+              <h3>Datos para tu transferencia</h3>
+              <div class="bank-rows" data-bank-rows></div>
+              <p class="co-note">Cuando hagas el pago, envíanos el comprobante por WhatsApp al <span data-wa-num></span> junto con tu número de pedido.</p>
+            </div>
+            <div class="order__box">
+              <h3>¿No se abrió WhatsApp?</h3>
+              <p class="co-note" style="margin-bottom:16px">Toca el botón para enviarnos tu pedido. Así lo confirmamos más rápido.</p>
+              <a class="btn btn--olive btn--block" href="#" target="_blank" rel="noopener" data-o-wa>Enviar pedido por WhatsApp</a>
+              <a class="btn btn--outline btn--block" href="tienda.html" style="margin-top:10px">Seguir comprando</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mis pedidos -->
+    <div data-order-history hidden>
+      <section class="page-hero page-hero--sm">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Migas de pan"><a href="index.html">Inicio</a><span>/</span><span>Mis pedidos</span></nav>
+          <h1 data-split>Mis <span class="serif">pedidos</span></h1>
+          <p data-reveal>Los pedidos que hiciste desde este dispositivo.</p>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container history" data-history-list></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>

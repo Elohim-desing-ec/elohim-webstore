@@ -1,0 +1,179 @@
+/* =========================================================
+   ELOHIM · PROBADOR VIRTUAL 3D (probador.html)
+   3 columnas: prendas · visor 3D · tu look
+   ========================================================= */
+.vt-section { padding-top: clamp(28px, 4vw, 48px); }
+.vt {
+  display: grid; gap: 20px; align-items: start;
+  grid-template-columns: 300px minmax(0, 1fr) 340px;
+}
+@media (max-width: 1200px) { .vt { grid-template-columns: 260px minmax(0, 1fr) 310px; } }
+.vt > * { min-width: 0; }
+
+/* Paneles de vidrio */
+.vt-panel {
+  position: sticky; top: calc(var(--header-h) + 12px);
+  max-height: calc(100vh - var(--header-h) - 24px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 22px; border-radius: 28px;
+  background: var(--glass-light-strong, #fff);
+  -webkit-backdrop-filter: var(--glass-blur, none); backdrop-filter: var(--glass-blur, none);
+  border: var(--glass-border, 1px solid var(--c-line));
+  box-shadow: var(--glass-shine, none), var(--glass-shadow, none);
+  scrollbar-width: thin;
+}
+.vt-title { font-size: var(--fs-xs); letter-spacing: 0.22em; text-transform: uppercase; margin: 18px 0 14px; }
+.vt-panel--look .vt-title { margin-top: 0; }
+
+/* Buscador + categorías */
+.vt-search { position: relative; }
+.vt-search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 17px; stroke: var(--c-gray); fill: none; stroke-width: 1.8; }
+.vt-search input { width: 100%; padding: 12px 14px 12px 40px; border-radius: 999px; border: 1px solid rgba(0, 7, 45, 0.1); background: rgba(255, 255, 255, 0.8); }
+.vt-cats { display: flex; gap: 6px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; }
+.vt-cats button {
+  flex-shrink: 0; padding: 8px 14px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600;
+  border: 1px solid rgba(0, 7, 45, 0.1); background: rgba(255, 255, 255, 0.6); color: var(--c-gray);
+}
+.vt-cats button.is-active { background: var(--c-black); color: var(--c-cream); border-color: var(--c-black); }
+.vt-cats i { font-style: normal; font-size: 9px; margin-left: 4px; padding: 2px 6px; border-radius: 6px; background: rgba(19, 54, 240, 0.12); color: var(--c-olive); }
+
+/* Lista de camisetas */
+.vt-list { display: grid; gap: 8px; }
+.vt-item { position: relative; }
+.vt-item__pick {
+  width: 100%; display: grid; grid-template-columns: 62px 1fr; gap: 12px; align-items: center; text-align: left;
+  padding: 8px; border-radius: 18px; border: 1.5px solid transparent; transition: background 0.3s, border-color 0.3s;
+}
+.vt-item__pick:hover { background: rgba(255, 255, 255, 0.7); }
+.vt-item.is-active .vt-item__pick { background: #fff; border-color: var(--c-olive); box-shadow: 0 0 0 4px rgba(19, 54, 240, 0.08); }
+.vt-item__img { aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; background: #fff; }
+.vt-item__img img, .vt-item__img svg { width: 100%; height: 100%; object-fit: cover; }
+.vt-item__txt { display: grid; gap: 1px; padding-right: 34px; }
+.vt-item__txt small { font-size: 9px; letter-spacing: 0.18em; color: var(--c-gray); }
+.vt-item__txt strong { font-size: var(--fs-sm); line-height: 1.25; }
+.vt-item__txt em { font-style: normal; font-size: var(--fs-xs); color: var(--c-gray); }
+.vt-item .pcard__fav { top: 50%; right: 8px; transform: translateY(-50%); width: 32px; height: 32px; }
+.vt-item .pcard__fav:hover { transform: translateY(-50%) scale(1.1); }
+
+/* ---------- Visor 3D ---------- */
+.vt-stage {
+  position: relative; height: calc(100vh - var(--header-h) - 24px); min-height: 560px; max-height: 900px;
+  position: sticky; top: calc(var(--header-h) + 12px);
+  border-radius: 32px; overflow: hidden;
+  background:
+    radial-gradient(60% 50% at 50% 35%, #ffffff 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(80% 60% at 50% 100%, rgba(19, 54, 240, 0.18), transparent 70%),
+    linear-gradient(180deg, #eef1fb 0%, #dfe3f5 100%);
+  border: var(--glass-border, 1px solid var(--c-line));
+  box-shadow: var(--glass-shine, none), 0 30px 70px -30px rgba(0, 7, 45, 0.45);
+}
+.vt-canvas { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; }
+.vt-canvas:active { cursor: grabbing; }
+.vt-canvas canvas { width: 100% !important; height: 100% !important; display: block; }
+
+.vt-loading {
+  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px;
+  font-size: var(--fs-xs); letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-gray);
+  transition: opacity 0.6s; pointer-events: none;
+}
+.vt-loading span { width: 34px; height: 34px; border-radius: 50%; border: 2px solid rgba(0, 7, 45, 0.12); border-top-color: var(--c-olive); animation: spin 0.9s linear infinite; }
+.is-ready .vt-loading { opacity: 0; }
+.vt-fallback { position: absolute; inset: auto 20px 20px; padding: 16px; border-radius: 16px; background: #fff; font-size: var(--fs-sm); }
+
+/* Controles sobre el visor (vidrio) */
+.vt-gender, .vt-tools, .vt-badge, .vt-hint, .vt-stage-colors {
+  position: absolute; z-index: 2;
+  background: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 8px 24px -10px rgba(0, 7, 45, 0.35);
+}
+.vt-gender { top: 16px; right: 16px; display: flex; padding: 4px; border-radius: 999px; }
+.vt-gender button { padding: 9px 18px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.08em; color: var(--c-gray); transition: background 0.35s var(--ease), color 0.3s; }
+.vt-gender button.is-active { background: var(--c-black); color: #fff; box-shadow: 0 6px 14px -6px rgba(0, 7, 45, 0.6); }
+.vt-badge { top: 18px; left: 76px; padding: 7px 12px; border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-gray); }
+
+.vt-tools { top: 16px; left: 16px; display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 24px; }
+.vt-tools button { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: var(--c-black); transition: background 0.3s, color 0.3s; }
+.vt-tools button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.vt-tools button:hover { background: rgba(255, 255, 255, 0.9); }
+.vt-tools button.is-active, .vt-tools button.is-on { background: var(--c-black); color: #fff; }
+.vt-tools button.is-soon { opacity: 0.45; }
+.vt-tools__sep { height: 1px; margin: 4px 8px; background: rgba(0, 7, 45, 0.12); }
+
+.vt-stage-colors { top: 50%; right: 16px; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: 999px; }
+.vt-stage-colors .color-btn { width: 36px; height: 36px; }
+.vt-stage-colors:empty { display: none; }
+
+.vt-hint { bottom: 18px; left: 50%; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.1em; color: var(--c-black); white-space: nowrap; }
+.vt-hint span { display: inline-block; animation: spin 3s linear infinite; }
+
+/* ---------- Panel "Tu look" ---------- */
+.vt-look { display: grid; grid-template-columns: 86px 1fr; gap: 14px; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--c-line); }
+.vt-look__img { aspect-ratio: 4/5; border-radius: 14px; overflow: hidden; background: #fff; }
+.vt-look__img img, .vt-look__img svg { width: 100%; height: 100%; object-fit: cover; }
+.vt-look small { display: block; font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--c-gray); }
+.vt-look strong { display: block; font-size: 1.1rem; line-height: 1.2; margin: 2px 0; }
+.vt-look span { display: block; font-size: var(--fs-sm); }
+.vt-look a { display: inline-block; margin-top: 6px; font-size: var(--fs-xs); font-weight: 600; color: var(--c-olive); }
+
+.vt-block { padding-block: 18px; border-bottom: 1px solid var(--c-line); }
+.vt-label { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 12px; }
+.vt-label b { font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--c-gray); }
+.vt-field { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: var(--fs-sm); margin-bottom: 8px; }
+.vt-field output { font-weight: 700; }
+.vt-field small { font-size: var(--fs-xs); color: var(--c-gray); }
+.vt-range { width: 100%; accent-color: var(--c-olive); height: 28px; }
+.vt-seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 999px; background: rgba(0, 7, 45, 0.06); }
+.vt-seg button { padding: 9px 6px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 600; color: var(--c-gray); transition: background 0.3s, color 0.3s; }
+.vt-seg button.is-active { background: #fff; color: var(--c-black); box-shadow: 0 4px 12px -6px rgba(0, 7, 45, 0.4); }
+.vt-input { width: 100%; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(0, 7, 45, 0.12); background: rgba(255, 255, 255, 0.85); }
+
+/* Resultado de talla */
+.vt-fit { margin-block: 18px; padding: 18px; border-radius: 20px; background: linear-gradient(140deg, rgba(0, 7, 45, 0.95), rgba(10, 36, 114, 0.9)); color: var(--c-cream); }
+.vt-fit__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.vt-fit__head span { font-size: var(--fs-xs); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(223, 227, 245, 0.7); }
+.vt-fit__head strong { font-size: 2rem; line-height: 1; }
+.vt-meter { position: relative; height: 8px; border-radius: 8px; margin-bottom: 26px;
+  background: linear-gradient(90deg, #f0a23b 0%, #f0a23b var(--lo, 37%), #34c38f var(--lo, 37%), #34c38f var(--hi, 66%), #7aa2ff var(--hi, 66%), #7aa2ff 100%); }
+.vt-meter i { position: absolute; top: 50%; left: var(--pos, 50%); width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--c-black); transform: translate(-50%, -50%); transition: left 0.6s var(--ease); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
+.vt-meter__labels { position: absolute; top: 14px; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 10px; color: rgba(223, 227, 245, 0.7); }
+.vt-fit p { font-size: var(--fs-xs); line-height: 1.6; color: rgba(223, 227, 245, 0.85); }
+.vt-fit p b { color: #fff; }
+.vt-fit p b[data-fit="Ideal"] { color: #34c38f; }
+.vt-fit p b[data-fit="Ajustada"] { color: #f0a23b; }
+.vt-fit p b[data-fit="Holgada"] { color: #7aa2ff; }
+
+.size-btn { position: relative; }
+.vt-rec { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); padding: 1px 6px; border-radius: 6px; background: #34c38f; color: #fff; font-size: 8px; font-style: normal; letter-spacing: 0.06em; white-space: nowrap; }
+
+.vt-recs-wrap { border-bottom: 0; padding-bottom: 0; margin-top: 8px; }
+.vt-recs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.vt-rec-item { display: grid; gap: 4px; text-align: left; }
+.vt-rec-item span { aspect-ratio: 4/5; border-radius: 12px; overflow: hidden; background: #fff; transition: transform 0.4s var(--ease); }
+.vt-rec-item:hover span { transform: translateY(-3px); }
+.vt-rec-item img, .vt-rec-item svg { width: 100%; height: 100%; object-fit: cover; }
+.vt-rec-item strong { font-size: 11px; line-height: 1.2; }
+.vt-rec-item small { font-size: 10px; color: var(--c-gray); }
+
+.vt-disclaimer { margin-top: 18px; font-size: var(--fs-xs); color: var(--c-gray); text-align: center; }
+
+/* ---------- Tablet y celular ---------- */
+@media (max-width: 1000px) {
+  .vt { grid-template-columns: minmax(0, 1fr); }
+  .vt-stage { order: -1; position: relative; top: 0; height: 68vh; height: 68svh; min-height: 440px; border-radius: 26px; }
+  .vt-panel { position: static; max-height: none; overflow: visible; }
+  .vt-list { grid-auto-flow: column; grid-auto-columns: 220px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+  .vt-list::-webkit-scrollbar { display: none; }
+  .vt-item { scroll-snap-align: start; }
+}
+@media (max-width: 560px) {
+  .vt-tools { top: auto; bottom: 64px; left: 50%; transform: translateX(-50%); flex-direction: row; padding: 4px; }
+  .vt-tools button { width: 38px; height: 38px; }
+  .vt-tools__sep { width: 1px; height: auto; margin: 6px 2px; }
+  .vt-badge { left: 16px; top: 18px; }
+  .vt-gender { top: 14px; right: 12px; }
+  .vt-gender button { padding: 8px 14px; }
+  .vt-stage-colors { right: 10px; }
+  .vt-hint { bottom: 14px; font-size: 10px; }
+  .vt-panel { padding: 18px; border-radius: 24px; }
+}

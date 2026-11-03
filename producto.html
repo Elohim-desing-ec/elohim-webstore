@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es" class="header-solid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Producto | ELOHIM</title>
+  <meta name="description" content="Ropa cristiana ELOHIM con estilo y propósito.">
+  <meta name="theme-color" content="#00072d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header-footer.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <!-- Toda la información se llena desde js/products.js según ?id= en la URL -->
+  <main id="main" data-pdp>
+    <div class="container pdp">
+
+      <!-- Galería -->
+      <div class="pdp__gallery" data-reveal="fade">
+        <div class="pdp__thumbs" data-thumbs></div>
+        <div class="pdp__main" data-main></div>
+      </div>
+
+      <!-- Información -->
+      <div class="pdp__info">
+        <nav class="breadcrumb" aria-label="Migas de pan">
+          <a href="index.html">Inicio</a><span>/</span><a href="tienda.html" data-crumb-cat>Tienda</a><span>/</span><span data-crumb></span>
+        </nav>
+        <h1 class="pdp__title" data-name></h1>
+        <div class="pdp__price"><span class="price price--lg" data-price></span><small>USD · envío no incluido</small></div>
+        <p class="pdp__desc" data-desc></p>
+
+        <div class="pdp__opt">
+          <div class="pdp__opt-head"><span>Color: <span data-color-name style="font-weight:500;letter-spacing:0;text-transform:none"></span></span></div>
+          <div class="colors" data-colors></div>
+        </div>
+
+        <div class="pdp__opt">
+          <div class="pdp__opt-head"><span>Elegir talla</span><button type="button" data-size-guide>Guía de tallas</button></div>
+          <div class="sizes" data-sizes></div>
+          <p class="pdp__error" data-error role="alert"></p>
+        </div>
+
+        <div class="pdp__buy">
+          <div class="qty qty--lg">
+            <button type="button" aria-label="Restar" data-qty-step="-1">−</button>
+            <input type="number" min="1" max="20" value="1" aria-label="Cantidad" data-qty-input>
+            <button type="button" aria-label="Sumar" data-qty-step="1">+</button>
+          </div>
+          <button class="btn" type="button" data-pdp-add>Agregar al carrito</button>
+          <button class="icon-btn pdp__fav" type="button" data-fav="" aria-label="Guardar en favoritos"><svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8-1.8 4.6-9.3 9.2-9.3 9.2Z"/></svg></button>
+        </div>
+        <button class="btn btn--olive btn--block" type="button" data-pdp-buy>Comprar ahora</button>
+        <a class="btn btn--outline btn--block" href="probador.html" data-pdp-3d style="margin-top:10px">✦ Pruébala en 3D</a>
+        <button class="btn btn--outline btn--block" type="button" data-pdp-wa style="margin-top:10px">Consultar por WhatsApp</button>
+
+        <p class="pdp__stock" data-stock><i></i><span>Disponible · 🚚 Envíos a todo Ecuador</span></p>
+
+        <div class="pdp__msg">
+          <span data-verse></span>
+          <p data-msg></p>
+        </div>
+
+        <div class="accordion" data-single>
+          <div class="acc-item is-open">
+            <button class="acc-btn" type="button" aria-expanded="true">Detalle del producto <i></i></button>
+            <div class="acc-panel"><div><p data-details></p></div></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" type="button" aria-expanded="false">Composición y cuidados <i></i></button>
+            <div class="acc-panel"><div><p data-care></p></div></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" type="button" aria-expanded="false">Envíos <i></i></button>
+            <div class="acc-panel"><div><p><strong>Envíos a todo Ecuador.</strong> El costo y el tiempo estimado se informan antes de confirmar la compra. <a href="politicas.html#envios" style="text-decoration:underline">Ver política de envíos</a>.</p></div></div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-btn" type="button" aria-expanded="false">Cambios y devoluciones <i></i></button>
+            <div class="acc-panel"><div><p>Consulta nuestra política de cambios y devoluciones. <a href="politicas.html#cambios" style="text-decoration:underline">Ver condiciones</a>.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Relacionados -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>Completa tu estilo</span>
+          <h2 data-split>También te puede gustar</h2>
+        </div>
+        <div class="product-grid" data-related></div>
+      </div>
+    </section>
+
+    <!-- Barra fija de compra (celular) -->
+    <div class="pdp-sticky" data-pdp-sticky>
+      <strong></strong>
+      <button class="btn" type="button" data-pdp-add>Agregar al carrito</button>
+    </div>
+
+    <!-- Modal: guía de tallas -->
+    <div class="modal" data-size-modal role="dialog" aria-modal="true" aria-label="Guía de tallas">
+      <div class="modal__box">
+        <button class="icon-btn modal__close" type="button" aria-label="Cerrar" data-modal-close><svg viewBox="0 0 24 24" style="stroke:currentColor;fill:none;stroke-width:1.6;width:20px"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <span class="eyebrow">Guía de tallas</span>
+        <h3 style="font-size:1.6rem;margin:12px 0 4px" data-guide-name></h3>
+        <p class="muted" style="margin-bottom:18px">Largo × ancho de la prenda, en centímetros. <span data-guide-note></span></p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Talla</th><th>Largo</th><th>Ancho</th></tr></thead>
+            <tbody data-guide-body></tbody>
+          </table>
+        </div>
+        <p class="muted" style="margin-top:18px;font-size:.9rem"><strong>Cómo medir:</strong> extiende una prenda que te quede bien sobre una superficie plana. Mide el ancho de axila a axila y el largo desde el hombro hasta el borde inferior. Compara con la tabla. Si tienes dudas, escríbenos por WhatsApp al <span data-wa-num></span>.</p>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/product.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>

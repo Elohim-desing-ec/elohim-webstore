@@ -1,0 +1,142 @@
+/* =========================================================
+   ELOHIM · ANIMACIONES
+   Pantalla de carga · Transición entre páginas · Aparición al
+   hacer scroll · Texto dividido · Cursor personalizado
+   (La lógica está en js/animations.js)
+   ========================================================= */
+
+/* ---------- Keyframes ---------- */
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes bump { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.5); } }
+@keyframes ping { 0% { transform: scale(1); opacity: 0.8; } 80%, 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-18px) rotate(2deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes ptOut { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+@keyframes ptIn { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes scrollLine { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@keyframes shine { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+
+/* ---------- Pantalla de carga (solo en inicio) ---------- */
+.preloader {
+  position: fixed; inset: 0; z-index: 300;
+  background: var(--c-black); color: var(--c-cream);
+  display: grid; place-items: center;
+  transition: transform 1.1s var(--ease-in-out) 0.2s;
+}
+.preloader__inner { display: grid; justify-items: center; gap: 18px; }
+.preloader__word { display: flex; overflow: hidden; font-weight: 800; font-size: clamp(2.6rem, 12vw, 7rem); letter-spacing: 0.18em; padding-left: 0.18em; }
+.preloader__word span { display: inline-block; transform: translateY(110%); animation: fadeUpChar 0.9s var(--ease) forwards; }
+.preloader__word span:nth-child(1) { animation-delay: 0.1s; }
+.preloader__word span:nth-child(2) { animation-delay: 0.17s; }
+.preloader__word span:nth-child(3) { animation-delay: 0.24s; }
+.preloader__word span:nth-child(4) { animation-delay: 0.31s; }
+.preloader__word span:nth-child(5) { animation-delay: 0.38s; }
+.preloader__word span:nth-child(6) { animation-delay: 0.45s; }
+@keyframes fadeUpChar { to { transform: translateY(0); } }
+.preloader__line { width: 180px; height: 1px; background: rgba(223, 227, 245, 0.2); overflow: hidden; }
+.preloader__line i { display: block; height: 100%; background: var(--c-beige); transform-origin: left; transform: scaleX(0); animation: loadBar 1.2s var(--ease-in-out) 0.4s forwards; }
+@keyframes loadBar { to { transform: scaleX(1); } }
+.preloader__tag { font-family: var(--font-serif); font-style: italic; font-size: 1.1rem; opacity: 0; animation: fadeUp 0.8s var(--ease) 0.9s forwards; }
+.is-loaded .preloader { transform: translateY(-100%); }
+.preloader.is-gone { display: none; }
+
+/* ---------- Transición entre páginas ---------- */
+.page-transition {
+  position: fixed; inset: 0; z-index: 250; pointer-events: none;
+  background: var(--c-black); color: var(--c-cream);
+  display: grid; place-items: center;
+  transform: translateY(-100%);
+}
+.page-transition span { font-weight: 800; letter-spacing: 0.3em; font-size: 1.2rem; }
+/* Luz azul detrás del logo */
+.page-transition::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(40vmax 30vmax at 50% 50%, rgba(19, 54, 240, 0.28), transparent 70%);
+}
+.page-transition__inner { position: relative; display: grid; justify-items: center; gap: 22px; }
+.page-transition__logo { width: min(260px, 58vw); height: auto; display: block; }
+.page-transition__bar { display: block; width: 120px; height: 2px; background: rgba(223, 227, 245, 0.18); overflow: hidden; position: relative; }
+.page-transition__bar::after { content: ""; position: absolute; inset: 0; background: var(--c-beige); transform: scaleX(0); transform-origin: left; }
+
+/* Al llegar a la página: el logo se ve y se desvanece mientras sube la cortina */
+.js .page-transition .page-transition__inner { animation: ptLogoOut 0.8s var(--ease-in-out) both; }
+@keyframes ptLogoOut { 0%, 25% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-30px) scale(0.97); } }
+
+/* Al salir de la página: el logo aparece con un destello y la barra se llena */
+.is-leaving .page-transition__inner { animation: ptLogoIn 0.6s var(--ease) 0.2s both !important; }
+.is-leaving .page-transition__logo { animation: logoShine 0.9s ease 0.35s both; }
+.is-leaving .page-transition__bar::after { animation: loadBar 0.55s var(--ease-in-out) 0.25s forwards; }
+@keyframes ptLogoIn { from { opacity: 0; transform: translateY(26px) scale(0.94); filter: blur(6px); } to { opacity: 1; transform: none; filter: blur(0); } }
+@keyframes logoShine { 0% { filter: drop-shadow(0 0 0 rgba(91, 124, 255, 0)); } 50% { filter: drop-shadow(0 0 22px rgba(91, 124, 255, 0.85)); } 100% { filter: drop-shadow(0 0 8px rgba(91, 124, 255, 0.35)); } }
+.js .page-transition { animation: ptOut 0.9s var(--ease-in-out) 0.05s both; }
+.js.has-preloader .page-transition { animation: none; }
+.is-leaving .page-transition { animation: ptIn 0.55s var(--ease-in-out) both !important; pointer-events: all; }
+
+/* ---------- Aparición al hacer scroll ---------- */
+.js [data-reveal] {
+  opacity: 0; transform: translateY(48px);
+  transition: opacity 1s var(--ease), transform 1.2s var(--ease), clip-path 1.4s var(--ease-in-out);
+  transition-delay: var(--d, 0s);
+}
+.js [data-reveal="fade"]  { transform: none; }
+.js [data-reveal="left"]  { transform: translateX(-60px); }
+.js [data-reveal="right"] { transform: translateX(60px); }
+.js [data-reveal="scale"] { transform: scale(0.9); }
+.js [data-reveal="clip"]  { opacity: 1; transform: none; clip-path: inset(100% 0 0 0); }
+.js [data-reveal].is-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+
+/* ---------- Texto dividido en palabras ---------- */
+.split-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.split-w > span {
+  display: inline-block; transform: translateY(105%);
+  transition: transform 1.1s var(--ease); transition-delay: calc(var(--i, 0) * 0.06s + var(--d, 0s));
+}
+.is-in .split-w > span, .is-in.split-w > span { transform: none; }
+
+/* Texto que se "ilumina" con el scroll (palabra por palabra) */
+.scrub-text .sw { opacity: 0.16; transition: opacity 0.3s linear; }
+.scrub-text .sw.is-lit { opacity: 1; }
+
+/* ---------- Cursor personalizado (solo PC con mouse) ---------- */
+.cursor, .cursor-ring { display: none; }
+@media (pointer: fine) {
+  .has-cursor .cursor, .has-cursor .cursor-ring {
+    display: block; position: fixed; top: 0; left: 0; z-index: 400; pointer-events: none;
+    border-radius: 50%; mix-blend-mode: difference;
+  }
+  .cursor { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; }
+  .cursor-ring {
+    width: 38px; height: 38px; margin: -19px 0 0 -19px; border: 1px solid #fff;
+    transition: width 0.4s var(--ease), height 0.4s var(--ease), margin 0.4s var(--ease), background 0.4s;
+  }
+  .cursor-ring.is-hover { width: 70px; height: 70px; margin: -35px 0 0 -35px; background: #fff; }
+  .cursor-ring.is-hidden { opacity: 0; }
+}
+
+/* ---------- Menos movimiento (accesibilidad) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .js [data-reveal] { opacity: 1; transform: none; clip-path: none; }
+  .split-w > span { transform: none; }
+  .scrub-text .sw { opacity: 1; }
+  .marquee__track { animation: none; }
+}
+
+/* Logo en la pantalla de carga: aparece de abajo hacia arriba */
+.preloader__logo { width: min(320px, 70vw); height: auto; clip-path: inset(100% 0 0 0); transform: translateY(20px); animation: logoIn 1.2s var(--ease) 0.15s forwards; }
+@keyframes logoIn { to { clip-path: inset(0 0 0 0); transform: none; } }
+
+/* ---------- Transición con logo: ajustes para celular ---------- */
+@media (max-width: 760px) {
+  .page-transition { height: 100vh; height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
+  .page-transition::before { background: radial-gradient(70vmax 45vmax at 50% 50%, rgba(19, 54, 240, 0.32), transparent 70%); }
+  .page-transition__inner { gap: 18px; padding-inline: 16px; }
+  .page-transition__logo { width: min(210px, 62vw); }
+  .page-transition__bar { width: 90px; }
+  /* En celular, sin desenfoque (más fluido en iPhone y Android) */
+  @keyframes ptLogoIn { from { opacity: 0; transform: translateY(18px) scale(0.95); } to { opacity: 1; transform: none; } }
+  .is-leaving .page-transition__logo { animation: logoShineMobile 0.9s ease 0.3s both; }
+  @keyframes logoShineMobile { 0% { opacity: 0.85; } 50% { opacity: 1; filter: drop-shadow(0 0 14px rgba(91, 124, 255, 0.7)); } 100% { opacity: 1; filter: none; } }
+}

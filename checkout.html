@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Finalizar compra | ELOHIM</title>
+  <meta name="description" content="Finaliza tu compra en ELOHIM.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#00072d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header-footer.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <main id="main" data-checkout-page>
+
+    <section class="page-hero page-hero--sm">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Migas de pan"><a href="index.html">Inicio</a><span>/</span><a href="carrito.html">Carrito</a><span>/</span><span>Finalizar compra</span></nav>
+        <h1 data-split>Finalizar <span class="serif">compra</span></h1>
+        <ol class="co-steps" aria-label="Pasos">
+          <li class="is-on"><b>1</b> Tus datos</li><li class="is-on"><b>2</b> Entrega</li><li class="is-on"><b>3</b> Pago</li><li><b>✓</b> Confirmación</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section co-section">
+      <div class="container">
+
+        <!-- Carrito vacío -->
+        <div class="empty-state" data-co-empty hidden>
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <p>Tu carrito está esperando una prenda con propósito. Explora nuestra colección.</p>
+          <a class="btn" href="tienda.html">Ver colección</a>
+        </div>
+
+        <div class="checkout" data-co-layout>
+          <!-- ===== Formulario ===== -->
+          <form class="checkout__form" id="co-form" data-checkout-form novalidate>
+
+            <!-- 1. Datos -->
+            <fieldset class="co-step" data-reveal>
+              <legend><span class="co-step__num">1</span> Tus datos</legend>
+              <div class="form">
+                <div class="field">
+                  <label for="co-nombre">Nombre y apellido</label>
+                  <input id="co-nombre" name="nombre" type="text" autocomplete="name" required>
+                  <span class="field__error"></span>
+                </div>
+                <div class="form__row">
+                  <div class="field">
+                    <label for="co-telefono">Celular / WhatsApp</label>
+                    <input id="co-telefono" name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="09XXXXXXXX" required>
+                    <span class="field__error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="co-email">Correo electrónico</label>
+                    <input id="co-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+                    <span class="field__error"></span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="co-cedula">Cédula o RUC <span class="opt">(opcional, para factura)</span></label>
+                  <input id="co-cedula" name="cedula" type="text" inputmode="numeric" autocomplete="off">
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 2. Entrega -->
+            <fieldset class="co-step" data-reveal>
+              <legend><span class="co-step__num">2</span> Entrega</legend>
+              <div class="co-options" data-ship-options></div>
+              <div class="form" style="margin-top:20px">
+                <div class="form__row">
+                  <div class="field">
+                    <label for="co-provincia">Provincia</label>
+                    <select id="co-provincia" name="provincia" autocomplete="address-level1" required></select>
+                    <span class="field__error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="co-ciudad">Ciudad</label>
+                    <input id="co-ciudad" name="ciudad" type="text" autocomplete="address-level2" required>
+                    <span class="field__error"></span>
+                  </div>
+                </div>
+                <div class="form" data-address>
+                  <div class="field">
+                    <label for="co-direccion">Dirección (calle principal, número y secundaria)</label>
+                    <input id="co-direccion" name="direccion" type="text" autocomplete="street-address" data-home-required>
+                    <span class="field__error"></span>
+                  </div>
+                  <div class="field">
+                    <label for="co-referencia">Referencia <span class="opt">(opcional)</span></label>
+                    <input id="co-referencia" name="referencia" type="text" placeholder="Ej: casa blanca junto a la farmacia">
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- 3. Pago -->
+            <fieldset class="co-step" data-reveal>
+              <legend><span class="co-step__num">3</span> Forma de pago</legend>
+              <div class="co-options" data-pay-options></div>
+              <div class="field" style="margin-top:20px">
+                <label for="co-notas">Notas para tu pedido <span class="opt">(opcional)</span></label>
+                <textarea id="co-notas" name="notas" style="min-height:90px" placeholder="Ej: es un regalo, horario de entrega…"></textarea>
+              </div>
+            </fieldset>
+
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          </form>
+
+          <!-- ===== Resumen ===== -->
+          <aside class="co-summary" data-reveal="right">
+            <h3>Tu pedido <span>(<span data-co-count>0</span>)</span></h3>
+            <div class="co-items" data-co-items></div>
+            <div class="summary__row"><span>Subtotal</span><span data-co-sub></span></div>
+            <div class="summary__row"><span>Envío</span><span data-co-ship></span></div>
+            <div class="summary__row summary__row--total"><span>Total</span><span data-co-total></span></div>
+
+            <label class="check" style="margin:18px 0">
+              <input type="checkbox" name="terminos" form="co-form" data-terms>
+              <span>Acepto los <a href="politicas.html#terminos">términos</a> y la <a href="politicas.html#privacidad">política de privacidad</a>.<span class="field__error" style="display:block"></span></span>
+            </label>
+            <button class="btn btn--olive btn--block co-confirm" type="submit" form="co-form" data-co-submit>
+              Confirmar pedido
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="co-note">Al confirmar, se abrirá WhatsApp con tu pedido listo para enviarlo y te llegará un correo de confirmación. Te escribiremos para confirmar disponibilidad, envío y pago.</p>
+            <div class="summary__trust">
+              <span>🔒 Tus datos solo se usan para tu pedido.</span>
+              <span>🚚 Envíos a todo Ecuador · Hecho en Ecuador</span>
+              <span>💬 ¿Dudas con tu compra? WhatsApp <span data-wa-num></span></span>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/checkout.js" defer></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>

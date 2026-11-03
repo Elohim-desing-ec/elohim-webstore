@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Probador 3D | ELOHIM · Pruébate tu camiseta</title>
+  <meta name="description" content="Probador virtual 3D de ELOHIM: elige tu camiseta, gira el modelo 360° y descubre tu talla ideal.">
+  <meta name="theme-color" content="#00072d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header-footer.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <link rel="stylesheet" href="css/probador.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <main id="main">
+
+    <section class="page-hero page-hero--sm">
+      <div class="page-hero__giant" aria-hidden="true">3D</div>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Migas de pan"><a href="index.html">Inicio</a><span>/</span><span>Probador 3D</span></nav>
+        <h1 data-split>Probador <span class="serif">3D</span></h1>
+        <p data-reveal>Elige tu camiseta, gira el modelo 360° y descubre qué talla te queda mejor.</p>
+      </div>
+    </section>
+
+    <section class="section vt-section">
+      <div class="container vt" data-vt>
+
+        <!-- ===== IZQUIERDA: prendas ===== -->
+        <aside class="vt-panel vt-panel--list">
+          <div class="vt-search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label class="sr-only" for="vt-q">Buscar prenda</label>
+            <input id="vt-q" type="search" placeholder="Buscar camiseta…" data-vt-search>
+          </div>
+          <div class="vt-cats" role="tablist">
+            <button class="is-active" type="button">Camisetas</button>
+            <button type="button" data-vt-action="soon" data-label="zapatos" aria-disabled="true">Zapatos <i>Pronto</i></button>
+            <button type="button" data-vt-action="soon" data-label="accesorios" aria-disabled="true">Accesorios <i>Pronto</i></button>
+          </div>
+          <h3 class="vt-title">Elige tu prenda</h3>
+          <div class="vt-list" data-vt-list></div>
+        </aside>
+
+        <!-- ===== CENTRO: visor 3D ===== -->
+        <div class="vt-stage" data-vt-stage>
+          <div class="vt-canvas" data-vt-canvas></div>
+          <div class="vt-loading" aria-hidden="true"><span></span>Cargando probador 3D…</div>
+          <div class="vt-fallback" data-vt-fallback hidden>Tu navegador no permite ver el modelo 3D. Igual puedes ver las fotos y calcular tu talla en el panel.</div>
+
+          <div class="vt-gender" role="group" aria-label="Modelo">
+            <button type="button" data-vt-gender="mujer">Mujer</button>
+            <button type="button" data-vt-gender="hombre">Hombre</button>
+          </div>
+          <span class="vt-badge">Vista referencial</span>
+
+          <div class="vt-tools" aria-label="Herramientas">
+            <button class="is-active" type="button" aria-label="Camisetas" title="Camisetas"><svg viewBox="0 0 24 24"><path d="M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0Z"/></svg></button>
+            <button type="button" data-vt-action="soon" data-label="zapatos" title="Zapatos (próximamente)" aria-label="Zapatos, próximamente" class="is-soon"><svg viewBox="0 0 24 24"><path d="M3 16v-5l4-1 3 3 6 1 5 2v2H3Z"/><path d="M3 18h18"/></svg></button>
+            <button type="button" data-vt-action="soon" data-label="gorras" title="Gorras (próximamente)" aria-label="Gorras, próximamente" class="is-soon"><svg viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0Z"/><path d="M12 15h9"/></svg></button>
+            <button type="button" data-vt-action="soon" data-label="accesorios" title="Accesorios (próximamente)" aria-label="Accesorios, próximamente" class="is-soon"><svg viewBox="0 0 24 24"><path d="M5 9h14l-1 11H6L5 9Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg></button>
+            <span class="vt-tools__sep"></span>
+            <button type="button" data-vt-action="auto" data-vt-auto class="is-on" aria-pressed="true" title="Girar solo" aria-label="Girar automáticamente"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></button>
+            <button type="button" data-vt-action="front" title="Ver frente" aria-label="Ver frente"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/></svg></button>
+            <button type="button" data-vt-action="back" title="Ver espalda" aria-label="Ver espalda"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3" fill="currentColor"/><path d="M6 21v-5a6 6 0 0 1 12 0v5"/></svg></button>
+            <button type="button" data-vt-action="reset" title="Reiniciar vista" aria-label="Reiniciar vista"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          </div>
+
+          <div class="vt-stage-colors" data-vt-stage-colors aria-label="Colores"></div>
+          <div class="vt-hint" aria-hidden="true"><span>⟲</span> 360° · Arrastra para girar</div>
+        </div>
+
+        <!-- ===== DERECHA: tu look ===== -->
+        <aside class="vt-panel vt-panel--look">
+          <h3 class="vt-title">Tu look</h3>
+          <div class="vt-look">
+            <div class="vt-look__img" data-vt-look-img></div>
+            <div>
+              <small data-vt-look-col></small>
+              <strong data-vt-look-name></strong>
+              <span data-vt-look-price></span>
+              <a href="#" data-vt-look-link>Ver ficha completa →</a>
+            </div>
+          </div>
+
+          <div class="vt-block">
+            <div class="vt-label">Color: <b data-vt-color-name></b></div>
+            <div class="colors" data-vt-colors></div>
+          </div>
+
+          <div class="vt-block">
+            <div class="vt-label">¿Cómo te queda?</div>
+            <div class="vt-field">
+              <label for="vt-height">Tu estatura</label>
+              <output data-vt-height-out></output>
+            </div>
+            <input class="vt-range" id="vt-height" type="range" min="145" max="200" step="1" data-vt-height>
+            <div class="vt-field" style="margin-top:14px"><span>Contextura</span></div>
+            <div class="vt-seg" role="group" aria-label="Contextura">
+              <button type="button" data-vt-build="delgada">Delgada</button>
+              <button type="button" data-vt-build="media" class="is-active">Media</button>
+              <button type="button" data-vt-build="robusta">Robusta</button>
+            </div>
+            <div class="vt-field" style="margin-top:14px">
+              <label for="vt-chest">Contorno de pecho <span class="opt">(opcional, cm)</span></label>
+              <small data-vt-chest-est></small>
+            </div>
+            <input class="vt-input" id="vt-chest" type="number" inputmode="numeric" min="60" max="160" placeholder="Ej: 92" data-vt-chest>
+          </div>
+
+          <div class="vt-fit">
+            <div class="vt-fit__head">
+              <span>Talla recomendada</span>
+              <strong data-vt-rec>M</strong>
+            </div>
+            <div class="vt-meter" data-vt-meter>
+              <i></i>
+              <div class="vt-meter__labels"><span>Ajustada</span><span>Ideal</span><span>Holgada</span></div>
+            </div>
+            <p><b data-vt-fit-label></b> · <span data-vt-fit-text></span></p>
+          </div>
+
+          <div class="vt-block">
+            <div class="vt-label">Elige tu talla</div>
+            <div class="sizes" data-vt-sizes></div>
+          </div>
+
+          <button class="btn btn--block" type="button" data-vt-add>Agregar al carrito</button>
+          <button class="btn btn--olive btn--block" type="button" data-vt-buy style="margin-top:10px">Comprar el look</button>
+
+          <div class="vt-block vt-recs-wrap">
+            <div class="vt-label">✦ Recomendado para ti</div>
+            <div class="vt-recs" data-vt-recs></div>
+          </div>
+        </aside>
+      </div>
+      <p class="container vt-disclaimer">El modelo 3D es una guía referencial de color, talla y caída. Para ver el diseño exacto mira las fotos de cada prenda. Las medidas usan nuestra guía de tallas (largo × ancho en cm).</p>
+    </section>
+  </main>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <!-- Motor 3D (Three.js) -->
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="js/probador.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tienda | ELOHIM · Ropa Cristiana con Propósito</title>
+  <meta name="description" content="Compra ropa cristiana online: camisetas, oversize, hoodies y accesorios ELOHIM con mensajes de fe. Representa al Rey.">
+  <meta name="theme-color" content="#00072d">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0,400;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/header-footer.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/checkout.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="page-hero__giant" aria-hidden="true">TIENDA</div>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Migas de pan"><a href="index.html">Inicio</a><span>/</span><span>Tienda</span></nav>
+        <h1 data-split>La <span class="serif">tienda</span></h1>
+        <p data-reveal>Elige tu modelo, revisa las tallas disponibles y encuentra la pieza que habla de tu identidad.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:48px" data-shop>
+      <div class="container">
+
+        <!-- Categorías -->
+        <div class="chips shop-cats" data-shop-cats></div>
+
+        <!-- Barra de filtros -->
+        <div class="shop-toolbar">
+          <div class="shop-filters">
+            <div class="shop-search">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <label class="sr-only" for="q">Buscar</label>
+              <input id="q" type="search" placeholder="Buscar prenda…" data-filter-q>
+            </div>
+            <div class="select"><label class="sr-only" for="f-col">Colección</label><select id="f-col" data-filter-col><option value="all">Colección</option></select></div>
+            <div class="select"><label class="sr-only" for="f-size">Talla</label><select id="f-size" data-filter-size><option value="all">Talla</option></select></div>
+            <div class="select"><label class="sr-only" for="f-color">Color</label><select id="f-color" data-filter-color><option value="all">Color</option></select></div>
+          </div>
+          <div class="shop-filters">
+            <span class="shop-count" data-shop-count></span>
+            <div class="select">
+              <label class="sr-only" for="f-sort">Ordenar</label>
+              <select id="f-sort" data-filter-sort>
+                <option value="featured">Destacados</option>
+                <option value="new">Nuevos primero</option>
+                <option value="price-asc">Precio: menor a mayor</option>
+                <option value="price-desc">Precio: mayor a menor</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Productos (los genera js/shop.js desde js/products.js) -->
+        <div class="product-grid" data-shop-grid></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/products.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/favorites.js" defer></script>
+  <script src="js/shop.js" defer></script>
+  <script src="js/pages.js" defer></script>
+  <script src="js/animations.js" defer></script>
+</body>
+</html>
