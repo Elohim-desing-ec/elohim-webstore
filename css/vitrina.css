@@ -222,6 +222,28 @@ html[data-hero-tone="light"]:not(.menu-open) .header:not(.is-scrolled) .header__
   .vitrina__scroll { display: none; }
 }
 
+/* Celular y tablet: camisetas nítidas.
+   El iPhone dibuja con poca resolución las imágenes que llevan filtro (sombra/desenfoque)
+   y animación a la vez, y se ven borrosas. Aquí la prenda solo usa opacidad y movimiento,
+   la sombra va en un elemento aparte y no hay neblina encima. */
+@media (max-width: 960px), (hover: none) {
+  .vitrina__stage { transform: none; transition: none; }
+  .vitrina__stage::after {
+    content: ""; position: absolute; left: 14%; right: 14%; bottom: 3%; height: 9%; z-index: -1;
+    border-radius: 50%; background: radial-gradient(closest-side, rgba(11, 20, 34, 0.32), transparent);
+  }
+  .vitrina__shirt, .vitrina.is-first .vitrina__shirt {
+    filter: none; animation: none; transform: none;
+    transition: opacity 0.7s var(--ease), transform 0.9s var(--ease);
+    image-rendering: auto; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  }
+  .vitrina__shirt.is-entering { opacity: 0; transform: translateY(14px); filter: none; }
+  .vitrina__shirt.is-leaving { opacity: 0; transform: translateY(-10px); filter: none; }
+  .vitrina.is-first .vitrina__shirt { animation: vtShirtInM 1s var(--ease) both; }
+  .vitrina__mist { display: none; }
+}
+@keyframes vtShirtInM { from { opacity: 0; transform: translateY(24px); } }
+
 /* ---------- 3. LOOKBOOK · DIARIO DE FE ---------- */
 .lookbook { position: relative; overflow: hidden; background: var(--c-slate); color: #fff; padding-block: var(--section-y); }
 .lookbook::before {
