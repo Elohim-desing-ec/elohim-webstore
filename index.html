@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ELOHIM | Ropa Cristiana con Propósito</title>
   <meta name="description" content="Descubre ELOHIM, ropa cristiana con estilo y propósito. Explora prendas inspiradas en la fe, la identidad en Cristo y el mensaje de esperanza. Representa al Rey.">
-  <meta name="theme-color" content="#00072d">
+  <meta name="theme-color" content="#0b1422">
   <meta property="og:title" content="ELOHIM | Ropa Cristiana con Propósito">
   <meta property="og:description" content="Moda con propósito. Fe con identidad. Representa al Rey.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
   <!-- Tipografías -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,92 +19,69 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital@0,400;1,400&display=swap" rel="stylesheet">
 
   <!-- Estilos (cada archivo tiene una función) -->
-  <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/header-footer.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/pages.css">
-  <link rel="stylesheet" href="css/glass.css">
-  <link rel="stylesheet" href="css/checkout.css">
+  <link rel="stylesheet" href="css/variables.css?v=20261218k">
+  <link rel="stylesheet" href="css/base.css?v=20261218k">
+  <link rel="stylesheet" href="css/header-footer.css?v=20261218k">
+  <link rel="stylesheet" href="css/components.css?v=20261218k">
+  <link rel="stylesheet" href="css/animations.css?v=20261218k">
+  <link rel="stylesheet" href="css/pages.css?v=20261218k">
+  <link rel="stylesheet" href="css/glass.css?v=20261218k">
+  <link rel="stylesheet" href="css/nix.css?v=20261218k">
+  <link rel="stylesheet" href="css/checkout.css?v=20261218k">
+  <link rel="stylesheet" href="css/vitrina.css?v=20261218k">
 
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
-  <!-- Pantalla de carga -->
-  <div class="preloader" aria-hidden="true">
-    <div class="preloader__inner">
-      <img class="preloader__logo" src="assets/img/logo-blanco.png" alt="">
-      <div class="preloader__line"><i></i></div>
-      <p class="preloader__tag">Representa al Rey</p>
+  <!-- Intro: el logo blanco aparece, lo cruza un destello y se abre la página (js/animations.js + css/vitrina.css) -->
+  <div class="preloader intro-x" aria-hidden="true">
+    <div class="intro-x__logo">
+      <i class="intro-x__mark"></i>
+      <i class="intro-x__line"></i>
     </div>
   </div>
 
   <!-- El header y el footer los agrega js/layout.js -->
   <main id="main">
 
-    <!-- ================= HERO / SLIDER ================= -->
-    <section class="hero" data-hero aria-label="Destacados">
+    <!-- ================= VITRINA (hero con variantes, estilo NIX) =================
+         Las prendas se configuran en js/vitrina.js (lista VARIANTES). -->
+    <section class="vitrina" data-vitrina data-tone="light" aria-label="Prendas destacadas">
+      <div class="vitrina__bg" aria-hidden="true"></div>
+      <div class="vitrina__glow" aria-hidden="true"></div>
+      <div class="vitrina__mark" aria-hidden="true"></div>
+      <canvas class="vitrina__dust" aria-hidden="true"></canvas>
+      <div class="vitrina__mist" aria-hidden="true"><i></i><i></i><i></i></div>
 
-      <!-- Diapositiva 1 -->
-      <article class="hero__slide">
-        <!-- Para usar una foto: <div class="hero__bg"><img src="assets/img/hero-1.jpg" alt=""></div> -->
-        <div class="hero__bg ph"></div>
-        <div class="hero__giant" aria-hidden="true"><span>ELOHIM</span><span>ELOHIM</span></div>
-        <div class="container hero__content">
-          <span class="eyebrow">Colección Reino</span>
-          <h1 class="hero__title" data-split data-split-manual>Representa <span class="serif">al</span> Rey</h1>
-          <p class="hero__text">Moda con propósito. Fe con identidad. Prendas que expresan tus convicciones y te acompañan en tu día a día.</p>
-          <div class="hero__ctas">
-            <a class="btn btn--light" href="tienda.html">Explorar colección <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn--outline-light" href="nosotros.html">Conoce ELOHIM</a>
-          </div>
+      <div class="container vitrina__grid">
+        <div class="vitrina__info" data-vitrina-info>
+          <p class="vitrina__eyebrow">Colección Reino · Camiseta</p>
+          <h1 class="vitrina__title">Jesus is King</h1>
+          <p class="vitrina__msg">Ropa cristiana con propósito. Representa al Rey.</p>
+          <a class="btn" href="tienda.html">Explorar la tienda</a>
         </div>
-        <div class="hero__art"><div class="hero__ring"></div><div class="hero__art-mouse"><div class="hero__art-inner" data-art="hoodie|hielo|ELOHIM|front"></div></div></div>
-      </article>
-
-      <!-- Diapositiva 2 -->
-      <article class="hero__slide">
-        <div class="hero__bg ph"></div>
-        <div class="hero__giant" aria-hidden="true"><span>IDENTIDAD</span><span>IDENTIDAD</span></div>
-        <div class="container hero__content">
-          <span class="eyebrow">Nuevos lanzamientos</span>
-          <h2 class="hero__title" data-split data-split-manual>Viste <span class="serif">tu</span> fe</h2>
-          <p class="hero__text">Diseños que conectan estilo y fe. Elige tu modelo y encuentra la pieza que habla de tu identidad.</p>
-          <div class="hero__ctas">
-            <a class="btn btn--light" href="tienda.html">Comprar ahora <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-            <a class="btn btn--outline-light" href="colecciones.html">Ver colecciones</a>
-          </div>
+        <div class="vitrina__stage" data-vitrina-stage>
+          <img class="vitrina__shirt is-current" src="assets/img/recortes/jesus-is-king-negro.png" alt="Camiseta Jesus is King negra de ELOHIM, frente y espalda">
         </div>
-        <div class="hero__art"><div class="hero__ring"></div><div class="hero__art-mouse"><div class="hero__art-inner" data-art="oversize|azul|IDENTIDAD|back|Romanos 12:2"></div></div></div>
-      </article>
-
-      <!-- Diapositiva 3 -->
-      <article class="hero__slide">
-        <div class="hero__bg ph"></div>
-        <div class="hero__giant" aria-hidden="true"><span>LUZ</span><span>LUZ</span><span>LUZ</span></div>
-        <div class="container hero__content">
-          <span class="eyebrow">Colección Luz · Mateo 5:16</span>
-          <h2 class="hero__title" data-split data-split-manual>Fe que se <span class="serif">viste</span></h2>
-          <p class="hero__text">Luz que se comparte. Mensajes de esperanza para llevar contigo a donde vayas.</p>
-          <div class="hero__ctas">
-            <a class="btn btn--light" href="tienda.html?col=luz">Ver colección <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-        </div>
-        <div class="hero__art"><div class="hero__ring"></div><div class="hero__art-mouse"><div class="hero__art-inner" data-art="tee|blanco|LUZ|back|Mateo 5:16"></div></div></div>
-      </article>
-
-      <!-- Controles -->
-      <div class="container hero__controls">
-        <div class="hero__count"><b data-hero-count>01</b>/ 03</div>
-        <div class="hero__bars"></div>
-        <div class="hero__arrows">
-          <button class="hero__arrow" type="button" aria-label="Anterior" data-prev><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-          <button class="hero__arrow" type="button" aria-label="Siguiente" data-next><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        </div>
+        <ul class="vitrina__list" data-vitrina-list aria-label="Elige una prenda"></ul>
       </div>
-      <div class="hero__scroll" aria-hidden="true">Desliza <i></i></div>
+
+      <div class="vitrina__scroll" aria-hidden="true">Desliza <i></i></div>
+    </section>
+
+    <!-- ================= PANORAMA (foto amplia con montañas) ================= -->
+    <section class="panorama" aria-label="Alzaré mis ojos a los montes">
+      <div class="container">
+        <figure class="panorama__frame" data-reveal="clip">
+          <div class="panorama__img" data-parallax="0.12"><img src="assets/img/lifestyle/la-llama-columpio.jpg" alt="Chico con camiseta La llama de ELOHIM en un columpio frente a las montañas" loading="lazy"></div>
+          <figcaption class="panorama__cap">
+            <span class="eyebrow">Salmos 121:1</span>
+            <strong>Alzaré mis ojos a los montes.</strong>
+          </figcaption>
+          <a class="panorama__chip" href="producto.html?id=la-llama-no-se-va-a-apagar"><i></i>Lleva puesta: La llama no se va a apagar</a>
+        </figure>
+      </div>
     </section>
 
     <!-- ================= MARQUESINA ================= -->
@@ -113,6 +92,30 @@
       </div>
     </div>
 
+
+    <!-- ================= NUEVA COLECCIÓN (destacado + 3 prendas) =================
+         El destacado y las 3 prendas se eligen en js/inicio.js -->
+    <section class="section section--white newcol">
+      <div class="container">
+        <div class="newcol__head">
+          <div>
+            <span class="eyebrow" data-reveal>Nueva colección</span>
+            <h2 class="newcol__title" data-split>Lo nuevo ya llegó</h2>
+          </div>
+          <a class="pill-link" href="tienda.html?tag=nueva" data-reveal>Ver todo <i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        </div>
+        <div class="newcol__grid">
+          <a class="feature" href="producto.html?id=el-fruto-del-espiritu" data-feature data-reveal="clip">
+            <span class="feature__mark" aria-hidden="true">ELOHIM</span>
+            <img class="feature__shirt" src="assets/img/recortes/el-fruto-del-espiritu-blanco.png" alt="Camiseta El fruto del Espíritu de ELOHIM" loading="lazy">
+            <span class="feature__tag">Nuevo diseño</span>
+            <span class="feature__buy"><span data-feature-label>Comprar El fruto del Espíritu</span><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
+          </a>
+          <div class="newcol__cards product-grid" data-newcol></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= INTRODUCCIÓN ================= -->
     <section class="section intro">
       <div class="container">
@@ -122,13 +125,23 @@
       </div>
     </section>
 
-    <!-- ================= NUEVOS LANZAMIENTOS ================= -->
+    <!-- ================= FRASE SOBRE LA MONTAÑA ================= -->
+    <section class="peak" aria-label="Donde vayas, representa al Rey">
+      <div class="peak__bg" data-parallax="0.18"><img src="assets/img/lifestyle/la-llama-espalda.jpg" alt="" loading="lazy"></div>
+      <div class="container peak__inner">
+        <p class="peak__eyebrow" data-reveal>ELOHIM · Representa al Rey</p>
+        <h2 class="peak__title" data-split>Donde vayas,<br>lleva Su nombre.</h2>
+        <p class="peak__sub" data-reveal>Camisetas con mensaje, pensadas para la ciudad, la montaña y cada lugar donde Dios te lleve.</p>
+      </div>
+    </section>
+
+    <!-- ================= POR CORTE (pestañas: Oversize, Regular Fit, Acid Wash, Algodón) ================= -->
     <section class="section section--white">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow" data-reveal>Colección destacada</span>
-          <h2 data-split>Nuevos lanzamientos</h2>
-          <p data-reveal>Encuentra tu próxima prenda favorita. Diseños que conectan estilo y fe.</p>
+          <span class="eyebrow" data-reveal>Elige tu corte</span>
+          <h2 data-split>Oversize, Regular, Acid Wash</h2>
+          <p data-reveal>Los mismos diseños en cuatro tipos de camiseta. Cambia de pestaña y mira el precio de cada corte.</p>
         </div>
         <div class="tabs" role="tablist" data-home-tabs></div>
         <div class="product-grid" data-home-grid></div>
@@ -138,27 +151,89 @@
       </div>
     </section>
 
+    <!-- ================= CIFRAS (datos reales del catálogo, js/inicio.js) ================= -->
+    <section class="section stats" aria-label="ELOHIM en cifras">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>Hechos, no promesas</span>
+          <h2 data-split>ELOHIM en cifras</h2>
+        </div>
+        <div class="stats__grid">
+          <div class="stat" data-reveal><strong data-count="designs">0</strong><span>diseños disponibles</span></div>
+          <div class="stat" data-reveal style="--d:.08s"><strong data-count="types">0</strong><span>cortes de camiseta: Algodón, Regular Fit, Oversize y Acid Wash</span></div>
+          <div class="stat" data-reveal style="--d:.16s"><strong>S–XL</strong><span>tallas en stock · XXL bajo pedido</span></div>
+          <div class="stat" data-reveal style="--d:.24s"><strong data-count="from" data-prefix="$">0</strong><span>precio desde, camiseta de algodón</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NOVEDADES (artes de DISEÑOS-ELOHIM) ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow" data-reveal>Novedades</span>
+          <h2 data-split>Lo nuevo de ELOHIM</h2>
+          <p data-reveal>Nuevas colecciones, diseños que vuelven y gorras bordadas.</p>
+        </div>
+        <div class="promo-grid">
+          <a class="promo" href="tienda.html?tag=nueva" data-reveal="scale" style="--d:0.00s"><img src="assets/img/banners/new-collection.jpg" alt="New Collection" loading="lazy"></a>
+          <a class="promo" href="tienda.html?tag=mujer" data-reveal="scale" style="--d:0.06s"><img src="assets/img/banners/woman-collection.jpg" alt="Woman Collection" loading="lazy"></a>
+          <a class="promo" href="producto.html?id=la-llama-no-se-va-a-apagar" data-reveal="scale" style="--d:0.12s"><img src="assets/img/banners/vuelve-la-llama-espalda.jpg" alt="Vuelve a estar disponible: La llama no se va a apagar" loading="lazy"></a>
+          <a class="promo" href="producto.html?id=el-fruto-del-espiritu" data-reveal="scale" style="--d:0.18s"><img src="assets/img/banners/nuevo-fruto-del-espiritu.jpg" alt="Nuevo diseño: El fruto del Espíritu" loading="lazy"></a>
+          <a class="promo" href="producto.html?id=jesus-es-la-llave" data-reveal="scale" style="--d:0.24s"><img src="assets/img/banners/nuevo-jesus-es-la-llave.jpg" alt="Nuevo diseño: Jesús es la llave" loading="lazy"></a>
+          <a class="promo" href="producto.html?id=gorra-god-is-good" data-reveal="scale" style="--d:0.30s"><img src="assets/img/banners/gorras-disponibles.jpg" alt="Gorras disponibles: God is Good" loading="lazy"></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOOKBOOK · DIARIO DE FE ================= -->
+    <section class="lookbook" id="lookbook" aria-labelledby="lookbook-title">
+      <div class="container lookbook__grid">
+        <div class="lookbook__photos">
+          <div class="lookbook__col" data-parallax="-0.05">
+            <figure data-reveal="clip"><img src="assets/img/lifestyle/rompan-el-techo-espalda.jpg" alt="Chico de espaldas con camiseta Rompan el techo de ELOHIM" loading="lazy"></figure>
+            <figure data-reveal="clip" style="--d:.1s"><img src="assets/img/lifestyle/gorras-god-is-good.jpg" alt="Gorras God is Good de ELOHIM" loading="lazy"></figure>
+          </div>
+          <div class="lookbook__col lookbook__col--mid" data-parallax="0.07">
+            <figure data-reveal="clip" style="--d:.05s"><img src="assets/img/lifestyle/la-llama-espalda.jpg" alt="Camiseta La llama no se va a apagar de ELOHIM, espalda" loading="lazy"></figure>
+            <figure data-reveal="clip" style="--d:.15s"><img src="assets/img/lifestyle/corazon-limpio-cafe.jpg" alt="Chica con camiseta Dichosos los de corazón limpio en un café" loading="lazy"></figure>
+            <figure data-reveal="clip" style="--d:.25s"><img src="assets/img/lifestyle/never-look-back-percha.jpg" alt="Camiseta Never Look Back de ELOHIM en una percha" loading="lazy"></figure>
+          </div>
+          <div class="lookbook__col" data-parallax="-0.02">
+            <figure data-reveal="clip" style="--d:.1s"><img src="assets/img/lifestyle/to-god-be-the-glory-espalda.jpg" alt="Chica con camiseta To God be the Glory de ELOHIM" loading="lazy" style="object-position:50% 80%"></figure>
+            <figure data-reveal="clip" style="--d:.2s"><img src="assets/img/lifestyle/el-amor-de-cristo-frente.jpg" alt="Chica con camiseta El amor de Cristo está en ti de ELOHIM" loading="lazy"></figure>
+          </div>
+        </div>
+        <div class="lookbook__text">
+          <span class="eyebrow" data-reveal>Lookbook · 2026</span>
+          <h2 class="lookbook__title" id="lookbook-title" data-split>Diario de fe</h2>
+          <p data-reveal>Fotografiado en la ciudad, entre amigos y en lo alto. La ropa acompaña; la fe es la que habla.</p>
+          <div class="lookbook__actions" data-reveal>
+            <button class="btn btn--light" type="button" data-lookbook-open>Abrir lookbook <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <a class="btn btn--outline-light" href="tienda.html">Ver la tienda</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= MOSAICO DE COLECCIONES ================= -->
     <section class="section">
       <div class="container">
         <div class="mosaic">
-          <a class="tile" href="tienda.html?col=identidad" data-reveal="clip">
-            <div class="tile__bg ph"></div>
-            <div class="tile__art" data-art="hoodie|crema|ELOHIM|back|Gálatas 2:20"></div>
-            <span class="tile__eyebrow">Colección</span>
-            <h3>Identidad en Cristo</h3>
+          <a class="tile tile--photo" href="tienda.html?col=reino" data-reveal="clip">
+            <div class="tile__bg"><img src="assets/img/lifestyle/yeshua-escaleras.jpg" alt="Chica con camiseta YESHUA de ELOHIM en unas escaleras" loading="lazy"></div>
+            <span class="tile__eyebrow">Colección Reino</span>
+            <h3>Representa al Rey</h3>
             <span class="btn btn--light">Ver colección</span>
           </a>
-          <a class="tile tile--light" href="tienda.html?col=gracia" data-reveal="clip" style="--d:.1s">
-            <div class="tile__bg ph ph--light"></div>
-            <div class="tile__art" data-art="oversize|azul|GRACIA|back|Gálatas 2:20"></div>
-            <span class="tile__eyebrow">Colección</span>
-            <h3>Gracia que viste</h3>
-            <span class="btn">Ver colección</span>
+          <a class="tile tile--photo" href="tienda.html?tag=mujer" data-reveal="clip" style="--d:.1s">
+            <div class="tile__bg"><img src="assets/img/lifestyle/yeshua-lectura.jpg" alt="Chica leyendo la Biblia con camiseta ELOHIM" loading="lazy" style="object-position:50% 40%"></div>
+            <span class="tile__eyebrow">Woman Collection</span>
+            <h3>Viste tu fe</h3>
+            <span class="btn btn--light">Ver colección</span>
           </a>
-          <a class="tile" href="producto.html?id=jesus-is-king" data-reveal="clip" style="--d:.2s">
-            <div class="tile__bg ph"></div>
-            <div class="tile__art" data-art="oversize|crema|JESUS|back|Jesus is King"></div>
+          <a class="tile tile--photo" href="producto.html?id=jesus-is-king" data-reveal="clip" style="--d:.2s">
+            <div class="tile__bg"><img src="assets/img/lifestyle/jesus-is-king-verde-espalda.jpg" alt="Chico con camiseta Jesus is King verde de ELOHIM" loading="lazy"></div>
             <span class="tile__eyebrow">Drop 001</span>
             <h3>Jesus is King</h3>
             <span class="btn btn--light">Comprar</span>
@@ -176,9 +251,7 @@
     <section class="section section--dark">
       <div class="container purpose">
         <div class="purpose__media" data-reveal="clip">
-          <div class="ph" data-parallax="0.12"></div>
-          <!-- Para usar foto: <img src="assets/img/proposito.jpg" alt="Persona usando prenda ELOHIM" data-parallax="0.12"> -->
-          <div class="purpose__art" data-art="tee|negro|REY|back|Colosenses 3:17"></div>
+          <img src="assets/img/lifestyle/la-llama-columpio.jpg" alt="Chico con camiseta ELOHIM sentado en un columpio frente a las montañas" loading="lazy" data-parallax="0.12">
           <svg class="purpose__stamp" viewBox="0 0 130 130" aria-hidden="true">
             <defs><path id="circ" d="M65 65m-50 0a50 50 0 1 1 100 0a50 50 0 1 1-100 0"/></defs>
             <text><textPath href="#circ">REPRESENTA AL REY ✦ ELOHIM ✦ FE ✦</textPath></text>
@@ -213,14 +286,49 @@
           </div>
         </div>
         <div class="hscroll__track">
-          <article class="value-card"><span class="value-card__num">01</span><div><h3>Fe</h3><p>Dios es el fundamento y la inspiración de nuestra identidad.</p></div></article>
-          <article class="value-card"><span class="value-card__num">02</span><div><h3>Identidad</h3><p>Creemos que nuestra identidad más profunda se encuentra en Cristo.</p></div></article>
-          <article class="value-card"><span class="value-card__num">03</span><div><h3>Propósito</h3><p>Cada diseño puede comunicar un mensaje significativo.</p></div></article>
-          <article class="value-card"><span class="value-card__num">04</span><div><h3>Excelencia</h3><p>Cuidamos el diseño, la presentación y la experiencia del cliente.</p></div></article>
-          <article class="value-card"><span class="value-card__num">05</span><div><h3>Amor</h3><p>Promovemos el amor de Cristo y el respeto hacia las personas.</p></div></article>
-          <article class="value-card"><span class="value-card__num">06</span><div><h3>Autenticidad</h3><p>Expresamos nuestras convicciones de forma genuina.</p></div></article>
-          <article class="value-card"><span class="value-card__num">07</span><div><h3>Integridad</h3><p>Comunicamos con honestidad y cumplimos lo que ofrecemos.</p></div></article>
+          <article class="value-card value-card--photo"><img class="value-card__img" src="assets/img/lifestyle/yeshua-lectura.jpg" alt="" loading="lazy" style="object-position:50% 35%"><span class="value-card__num">01</span><div><h3>Fe</h3><p>Dios es el fundamento y la inspiración de nuestra identidad.</p></div></article>
+          <article class="value-card value-card--photo"><img class="value-card__img" src="assets/img/lifestyle/la-llama-mirador.jpg" alt="" loading="lazy" style="object-position:50% 30%"><span class="value-card__num">02</span><div><h3>Identidad</h3><p>Creemos que nuestra identidad más profunda se encuentra en Cristo.</p></div></article>
+          <article class="value-card value-card--photo"><img class="value-card__img" src="assets/img/lifestyle/to-god-be-the-glory-cesped.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span class="value-card__num">03</span><div><h3>Propósito</h3><p>Cada diseño puede comunicar un mensaje significativo.</p></div></article>
+          <article class="value-card value-card--photo"><img class="value-card__img" src="assets/img/lifestyle/jesus-is-king-verde-retrato.jpg" alt="" loading="lazy" style="object-position:50% 25%"><span class="value-card__num">04</span><div><h3>Excelencia</h3><p>Cuidamos el diseño, la presentación y la experiencia del cliente.</p></div></article>
+          <article class="value-card value-card--photo"><img class="value-card__img" src="assets/img/lifestyle/el-amor-de-cristo-espalda.jpg" alt="" loading="lazy" style="object-position:50% 30%"><span class="value-card__num">05</span><div><h3>Amor</h3><p>Promovemos el amor de Cristo y el respeto hacia las personas.</p></div></article>
+          <article class="value-card value-card--photo"><img class="value-card__img" src="assets/img/lifestyle/yeshua-sentada.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span class="value-card__num">06</span><div><h3>Autenticidad</h3><p>Expresamos nuestras convicciones de forma genuina.</p></div></article>
+          <article class="value-card value-card--photo"><img class="value-card__img" src="assets/img/lifestyle/jesus-is-king-verde-caminando.jpg" alt="" loading="lazy" style="object-position:50% 35%"><span class="value-card__num">07</span><div><h3>Integridad</h3><p>Comunicamos con honestidad y cumplimos lo que ofrecemos.</p></div></article>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= ACCESORIOS + PRÓXIMAMENTE (fondo oscuro) ================= -->
+    <section class="section section--dark acc" aria-labelledby="acc-title">
+      <div class="container acc__grid">
+        <div class="acc__text">
+          <span class="eyebrow" data-reveal>Accesorios y próximamente</span>
+          <h2 class="acc__title" id="acc-title" data-split>Lo que la camiseta no cubre</h2>
+          <p data-reveal>Gorras bordadas ya disponibles. Buzos, hoodies y tazas están en camino: escríbenos y te avisamos primero.</p>
+          <div class="acc__nav" data-reveal>
+            <button class="acc__btn" type="button" data-acc-prev aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+            <button class="acc__btn" type="button" data-acc-next aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <a class="pill-link pill-link--light" href="tienda.html?cat=accesorios">Ver accesorios <i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+          </div>
+        </div>
+        <div class="acc__track" data-acc></div>
+      </div>
+    </section>
+
+    <!-- ================= PRÓXIMO LANZAMIENTO (cuenta regresiva) =================
+         La fecha y el nombre se cambian en js/config.js → drop -->
+    <section class="drop" aria-labelledby="drop-title" data-drop>
+      <div class="drop__glow" aria-hidden="true"></div>
+      <div class="container drop__inner">
+        <span class="eyebrow drop__eyebrow" data-reveal>Próximo lanzamiento · <span data-drop-name>Drop 002</span></span>
+        <h2 class="drop__title" id="drop-title" data-split>Algo nuevo viene</h2>
+        <div class="drop__clock" data-reveal role="timer" aria-live="off">
+          <div><strong data-cd="d">00</strong><span>días</span></div>
+          <div><strong data-cd="h">00</strong><span>horas</span></div>
+          <div><strong data-cd="m">00</strong><span>min</span></div>
+          <div><strong data-cd="s">00</strong><span>seg</span></div>
+        </div>
+        <p class="drop__date" data-reveal data-drop-date></p>
+        <a class="btn btn--ember" href="#" target="_blank" rel="noopener" data-drop-wa data-reveal>Entérate antes que todos <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </section>
 
@@ -239,15 +347,14 @@
           <h2 data-split>Somos una comunidad con propósito</h2>
           <p data-reveal>Gracias por ser parte de ELOHIM. Sigue nuestras novedades, nuevas colecciones y mensajes en Instagram.</p>
         </div>
-        <!-- Reemplaza cada <div class="ph"> por <img src="assets/img/ig-1.jpg" alt="..."> -->
         <!-- Fotos de la comunidad: cambia las imágenes por las que quieras -->
         <div class="community__grid">
-          <a class="community__item" href="https://www.instagram.com/_elohim_ec/" target="_blank" rel="noopener" data-reveal="scale" style="--d:0.00s"><img src="assets/img/productos/jesus-is-king-negro.jpg" alt="Camiseta ELOHIM jesus is king negro" loading="lazy"><svg class="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
-          <a class="community__item" href="https://www.instagram.com/_elohim_ec/" target="_blank" rel="noopener" data-reveal="scale" style="--d:0.06s"><img src="assets/img/productos/chosen-blanco.jpg" alt="Camiseta ELOHIM chosen blanco" loading="lazy"><svg class="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
-          <a class="community__item" href="https://www.instagram.com/_elohim_ec/" target="_blank" rel="noopener" data-reveal="scale" style="--d:0.12s"><img src="assets/img/productos/salmos-23-4-verde.jpg" alt="Camiseta ELOHIM salmos 23 4 verde" loading="lazy"><svg class="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
-          <a class="community__item" href="https://www.instagram.com/_elohim_ec/" target="_blank" rel="noopener" data-reveal="scale" style="--d:0.18s"><img src="assets/img/productos/peace-blanco.jpg" alt="Camiseta ELOHIM peace blanco" loading="lazy"><svg class="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
-          <a class="community__item" href="https://www.instagram.com/_elohim_ec/" target="_blank" rel="noopener" data-reveal="scale" style="--d:0.24s"><img src="assets/img/productos/he-is-risen-negro.jpg" alt="Camiseta ELOHIM he is risen negro" loading="lazy"><svg class="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
-          <a class="community__item" href="https://www.instagram.com/_elohim_ec/" target="_blank" rel="noopener" data-reveal="scale" style="--d:0.30s"><img src="assets/img/productos/adonai-rojo.jpg" alt="Camiseta ELOHIM adonai rojo" loading="lazy"><svg class="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a class="community__item" href="https://www.instagram.com/_elohim_ec/" target="_blank" rel="noopener" data-reveal="scale" style="--d:0.00s"><img src="assets/img/lifestyle/la-llama-frente.jpg" alt="Chico con camiseta La llama de ELOHIM" loading="lazy"><svg class="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a class="community__item" href="https://www.instagram.com/_elohim_ec/" target="_blank" rel="noopener" data-reveal="scale" style="--d:0.06s"><img src="assets/img/lifestyle/to-god-be-the-glory-cesped.jpg" alt="Chica con camiseta To God be the Glory de ELOHIM" loading="lazy"><svg class="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a class="community__item" href="https://www.instagram.com/_elohim_ec/" target="_blank" rel="noopener" data-reveal="scale" style="--d:0.12s"><img src="assets/img/lifestyle/corazon-limpio-espalda.jpg" alt="Camiseta Dichosos los de corazón limpio de ELOHIM" loading="lazy"><svg class="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a class="community__item" href="https://www.instagram.com/_elohim_ec/" target="_blank" rel="noopener" data-reveal="scale" style="--d:0.18s"><img src="assets/img/lifestyle/never-look-back-espalda.jpg" alt="Camiseta Never Look Back de ELOHIM" loading="lazy"><svg class="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a class="community__item" href="https://www.instagram.com/_elohim_ec/" target="_blank" rel="noopener" data-reveal="scale" style="--d:0.24s"><img src="assets/img/lifestyle/el-amor-de-cristo-espalda.jpg" alt="Chica con camiseta El amor de Cristo está en ti de ELOHIM" loading="lazy"><svg class="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
+          <a class="community__item" href="https://www.instagram.com/_elohim_ec/" target="_blank" rel="noopener" data-reveal="scale" style="--d:0.30s"><img src="assets/img/lifestyle/jesus-loves-you-espalda.jpg" alt="Camiseta Jesus loves you de ELOHIM" loading="lazy"><svg class="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></a>
         </div>
         <div class="text-center mt-4" data-reveal>
           <a class="btn" href="https://www.instagram.com/_elohim_ec/" target="_blank" rel="noopener">Seguir en Instagram</a>
@@ -258,13 +365,15 @@
   </main>
 
   <!-- Scripts (en orden) -->
-  <script src="js/config.js" defer></script>
-  <script src="js/products.js" defer></script>
-  <script src="js/layout.js" defer></script>
-  <script src="js/cart.js" defer></script>
-  <script src="js/favorites.js" defer></script>
-  <script src="js/shop.js" defer></script>
-  <script src="js/pages.js" defer></script>
-  <script src="js/animations.js" defer></script>
+  <script src="js/config.js?v=20261218k" defer></script>
+  <script src="js/products.js?v=20261218k" defer></script>
+  <script src="js/layout.js?v=20261218k" defer></script>
+  <script src="js/cart.js?v=20261218k" defer></script>
+  <script src="js/favorites.js?v=20261218k" defer></script>
+  <script src="js/shop.js?v=20261218k" defer></script>
+  <script src="js/pages.js?v=20261218k" defer></script>
+  <script src="js/vitrina.js?v=20261218k" defer></script>
+  <script src="js/inicio.js?v=20261218k" defer></script>
+  <script src="js/animations.js?v=20261218k" defer></script>
 </body>
 </html>

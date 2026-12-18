@@ -29,7 +29,7 @@
 
 .btn--light { background: var(--c-cream); color: var(--c-black); border-color: var(--c-cream); }
 .btn--outline { background: transparent; color: var(--c-black); }
-.btn--outline-light { background: transparent; color: var(--c-cream); border-color: rgba(223, 227, 245, 0.5); }
+.btn--outline-light { background: transparent; color: var(--c-cream); border-color: rgba(232, 236, 241, 0.5); }
 .btn--outline-light:hover, .btn--light:hover { color: var(--c-black); }
 .btn--olive { background: var(--c-olive); border-color: var(--c-olive); color: var(--c-white); }
 .btn--block { width: 100%; }
@@ -95,7 +95,7 @@
 .pcard__quick {
   position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 3;
   padding: 12px; border-radius: var(--radius);
-  background: rgba(223, 227, 245, 0.92);
+  background: rgba(232, 236, 241, 0.92);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   transform: translateY(calc(100% + 14px)); transition: transform 0.6s var(--ease);
 }
@@ -233,7 +233,7 @@
   transition: border-color 0.3s, box-shadow 0.3s; -webkit-appearance: none; appearance: none;
 }
 .field textarea { min-height: 140px; resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--c-black); box-shadow: 0 0 0 3px rgba(19, 54, 240, 0.35); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--c-black); box-shadow: 0 0 0 3px rgba(74, 106, 149, 0.35); }
 .field.has-error input, .field.has-error textarea, .field.has-error select { border-color: var(--c-danger); }
 .field__error { font-size: var(--fs-xs); color: var(--c-danger); min-height: 1em; }
 .check { display: flex; gap: 12px; align-items: flex-start; font-size: var(--fs-sm); color: var(--c-gray); }
@@ -274,7 +274,7 @@
 .color-btn.is-active, .color-btn:hover { border-color: var(--c-black); }
 
 /* ---------- Migas de pan ---------- */
-.breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(223, 227, 245, 0.6); }
+.breadcrumb { display: flex; flex-wrap: wrap; gap: 8px; font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: rgba(232, 236, 241, 0.6); }
 .breadcrumb a:hover { color: var(--c-cream); }
 .breadcrumb span:last-child { color: var(--c-cream); }
 
@@ -290,6 +290,7 @@
   transform: translateY(30px) scale(0.98); transition: transform 0.6s var(--ease);
 }
 .modal.is-open .modal__box { transform: none; }
+.guide-img { display: block; width: 100%; max-width: 340px; margin: 0 auto 18px; border-radius: 12px; }
 .modal__close { position: absolute; top: 14px; right: 14px; }
 
 /* ---------- Tabla ---------- */
@@ -302,8 +303,8 @@
 .ph {
   position: relative; overflow: hidden;
   background:
-    radial-gradient(120% 80% at 20% 0%, rgba(19, 54, 240, 0.45), transparent 60%),
-    radial-gradient(90% 70% at 100% 100%, rgba(10, 36, 114, 0.55), transparent 60%),
+    radial-gradient(120% 80% at 20% 0%, rgba(74, 106, 149, 0.45), transparent 60%),
+    radial-gradient(90% 70% at 100% 100%, rgba(34, 56, 90, 0.55), transparent 60%),
     var(--c-black);
 }
 .ph::after {
@@ -315,3 +316,16 @@
 /* Oculta las flechas del campo de cantidad */
 .qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .qty input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+
+/* Tipo de camiseta en la ficha (Algodón / Regular / Oversize / Acid Wash) */
+.types { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.type-btn {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding: 12px 14px; border: 1px solid rgba(0, 4, 32, 0.18); border-radius: 10px;
+  background: transparent; font: inherit; font-size: 0.9rem; cursor: pointer; transition: all 0.25s;
+}
+.type-btn b { font-weight: 700; }
+.type-btn:hover { border-color: var(--c-black); }
+.type-btn.is-active { background: var(--c-black); color: var(--c-cream); border-color: var(--c-black); }
+.pdp__personal { margin-top: 10px; font-size: 0.85rem; color: var(--c-gray); }
+.pdp__personal:empty { display: none; }

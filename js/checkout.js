@@ -10,7 +10,7 @@
    ========================================================= */
 (function () {
   const CFG = window.ELOHIM_CONFIG;
-  const { getProduct, COLORS, money, media, esc } = window.ELOHIM;
+  const { getProduct, COLORS, money, media, esc, BASES, priceOf } = window.ELOHIM;
   const ORDERS_KEY = "elohim_orders_v1";
 
   const PROVINCIAS = ["Azuay", "Bolívar", "Cañar", "Carchi", "Chimborazo", "Cotopaxi", "El Oro", "Esmeraldas", "Galápagos", "Guayas", "Imbabura", "Loja", "Los Ríos", "Manabí", "Morona Santiago", "Napo", "Orellana", "Pastaza", "Pichincha", "Santa Elena", "Santo Domingo de los Tsáchilas", "Sucumbíos", "Tungurahua", "Zamora Chinchipe"];
@@ -141,9 +141,10 @@
 
       co.querySelector("[data-co-items]").innerHTML = items.map((i) => {
         const p = getProduct(i.id);
+        const t = window.cartTypeOf(i), price = priceOf(p, t);
         return '<div class="co-item"><div class="co-item__img">' + media(p, i.color, 0) + '<span class="co-item__qty">' + i.qty + "</span></div>" +
-          '<div class="co-item__info"><strong>' + esc(p.name) + "</strong><small>Talla " + esc(i.size) + " · " + COLORS[i.color].name + "</small></div>" +
-          '<span class="co-item__price">' + money(p.price === null ? null : p.price * i.qty) + "</span></div>";
+          '<div class="co-item__info"><strong>' + esc(p.name) + "</strong><small>" + esc(BASES[t].short) + " · Talla " + esc(i.size) + " · " + COLORS[i.color].name + "</small></div>" +
+          '<span class="co-item__price">' + money(price === null ? null : price * i.qty) + "</span></div>";
       }).join("");
       const sub = window.Cart.subtotal();
       const ship = shippingCost(getShip(), sub);
@@ -196,7 +197,8 @@
         date: Date.now(),
         items: items.map((i) => {
           const p = getProduct(i.id);
-          return { id: p.id, name: p.name, size: i.size, color: i.color, colorName: COLORS[i.color].name, qty: i.qty, price: p.price };
+          const t = window.cartTypeOf(i);
+          return { id: p.id, name: p.name + " (" + BASES[t].name + ")", type: t, size: i.size, color: i.color, colorName: COLORS[i.color].name, qty: i.qty, price: priceOf(p, t) };
         }),
         subtotal, shippingCost: shipCost, total: sum(subtotal, shipCost),
         shipping: ship.name, shippingId: ship.id,

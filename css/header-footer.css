@@ -19,7 +19,7 @@
               transform 0.5s var(--ease), box-shadow 0.4s;
 }
 .header.is-scrolled {
-  background: rgba(0, 7, 45, 0.86);
+  background: rgba(11, 20, 34, 0.86);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
   backdrop-filter: saturate(160%) blur(14px);
   color: var(--c-cream);
@@ -124,7 +124,7 @@
 .mmenu__links a.is-active { color: var(--c-beige); }
 .mmenu__foot {
   margin-top: 48px; display: flex; flex-wrap: wrap; gap: 20px;
-  font-size: var(--fs-sm); color: rgba(223, 227, 245, 0.6);
+  font-size: var(--fs-sm); color: rgba(232, 236, 241, 0.6);
   opacity: 0; transition: opacity 0.6s 0.5s;
 }
 .menu-open .mmenu__foot { opacity: 1; }
@@ -148,7 +148,7 @@
 .search-overlay__close { position: absolute; top: 20px; right: var(--gutter); }
 
 /* ---------- Footer ---------- */
-.footer { background: var(--c-black-2); color: rgba(223, 227, 245, 0.72); padding-top: clamp(64px, 9vw, 120px); overflow: hidden; }
+.footer { background: var(--c-black-2); color: rgba(232, 236, 241, 0.72); padding-top: clamp(64px, 9vw, 120px); overflow: hidden; }
 .footer__top {
   display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 40px;
   padding-bottom: 56px; border-bottom: 1px solid var(--c-line-light);
@@ -175,7 +175,7 @@
 .footer__giant {
   font-weight: 800; font-size: clamp(4rem, 21vw, 22rem); line-height: 0.8;
   letter-spacing: -0.04em; text-align: center; white-space: nowrap;
-  color: transparent; -webkit-text-stroke: 1px rgba(223, 227, 245, 0.18);
+  color: transparent; -webkit-text-stroke: 1px rgba(232, 236, 241, 0.18);
   padding-top: 40px; user-select: none;
 }
 .footer__bottom {

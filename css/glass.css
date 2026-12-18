@@ -10,8 +10,8 @@
   --glass-light: rgba(255, 255, 255, 0.55);
   --glass-light-strong: rgba(255, 255, 255, 0.72);
   /* Vidrio oscuro (sobre fondos azules / oscuros) */
-  --glass-dark: rgba(10, 36, 114, 0.28);
-  --glass-dark-strong: rgba(0, 7, 45, 0.78);
+  --glass-dark: rgba(34, 56, 90, 0.28);
+  --glass-dark-strong: rgba(11, 20, 34, 0.78);
 
   --glass-blur: blur(22px) saturate(180%);
   --glass-blur-sm: blur(12px) saturate(160%);
@@ -20,7 +20,7 @@
   /* Brillo interior de los bordes (lo que da el look iPhone) */
   --glass-shine: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.15);
   --glass-shine-dark: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.05);
-  --glass-shadow: 0 10px 40px -12px rgba(0, 7, 45, 0.28);
+  --glass-shadow: 0 10px 40px -12px rgba(11, 20, 34, 0.28);
 }
 
 /* ---------- Clases reutilizables ---------- */
@@ -43,8 +43,8 @@
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(40vmax 40vmax at 8% 18%, rgba(19, 54, 240, 0.10), transparent 60%),
-    radial-gradient(38vmax 38vmax at 92% 45%, rgba(10, 36, 114, 0.10), transparent 60%),
+    radial-gradient(40vmax 40vmax at 8% 18%, rgba(74, 106, 149, 0.10), transparent 60%),
+    radial-gradient(38vmax 38vmax at 92% 45%, rgba(34, 56, 90, 0.10), transparent 60%),
     radial-gradient(36vmax 36vmax at 30% 95%, rgba(26, 69, 196, 0.09), transparent 60%);
 }
 body { background: var(--c-cream); isolation: isolate; }
@@ -78,11 +78,11 @@ body { background: var(--c-cream); isolation: isolate; }
 }
 
 .icon-btn:hover { background: rgba(255, 255, 255, 0.14); }
-.cart-count { box-shadow: 0 0 0 2px rgba(0, 7, 45, 0.6); }
+.cart-count { box-shadow: 0 0 0 2px rgba(11, 20, 34, 0.6); }
 
 /* ---------- Menú del celular y buscador (vidrio a pantalla completa) ---------- */
 .mmenu {
-  background: rgba(0, 7, 45, 0.72);
+  background: rgba(11, 20, 34, 0.72);
   -webkit-backdrop-filter: blur(30px) saturate(180%);
   backdrop-filter: blur(30px) saturate(180%);
 }
@@ -104,10 +104,10 @@ body { background: var(--c-cream); isolation: isolate; }
   background: var(--glass-light);
   -webkit-backdrop-filter: var(--glass-blur-sm);
   backdrop-filter: var(--glass-blur-sm);
-  border: 1px solid rgba(0, 7, 45, 0.16);
+  border: 1px solid rgba(11, 20, 34, 0.16);
   box-shadow: var(--glass-shine);
 }
-.btn--olive { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 30px -10px rgba(19, 54, 240, 0.7); }
+.btn--olive { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 10px 30px -10px rgba(74, 106, 149, 0.7); }
 
 .hero__arrow {
   background: rgba(255, 255, 255, 0.08);
@@ -119,11 +119,11 @@ body { background: var(--c-cream); isolation: isolate; }
 
 /* WhatsApp: burbuja de vidrio azul */
 .wa-float {
-  background: rgba(19, 54, 240, 0.78);
+  background: rgba(74, 106, 149, 0.78);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 14px 34px -8px rgba(19, 54, 240, 0.6);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 14px 34px -8px rgba(74, 106, 149, 0.6);
 }
 
 /* ---------- Pestañas tipo "control segmentado" de iPhone ---------- */
@@ -140,23 +140,23 @@ body { background: var(--c-cream); isolation: isolate; }
 .tabs::-webkit-scrollbar { display: none; }
 .tab { padding: 10px 18px; border-radius: 999px; white-space: nowrap; transition: background 0.4s var(--ease), color 0.3s, box-shadow 0.4s; }
 .tab::after { display: none; }
-.tab.is-active { background: var(--c-black); color: var(--c-cream); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 16px -6px rgba(0, 7, 45, 0.6); }
+.tab.is-active { background: var(--c-black); color: var(--c-cream); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 16px -6px rgba(11, 20, 34, 0.6); }
 
 /* Chips, selectores y buscador de la tienda */
 .chip, .select select, .shop-search input {
   background: var(--glass-light);
   -webkit-backdrop-filter: var(--glass-blur-sm);
   backdrop-filter: var(--glass-blur-sm);
-  border: 1px solid rgba(0, 7, 45, 0.1);
+  border: 1px solid rgba(11, 20, 34, 0.1);
   box-shadow: var(--glass-shine);
 }
 .chip.is-active { background: var(--c-black); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2); }
 
 /* ---------- Tarjetas de producto ---------- */
-.pcard__top { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 18px 40px -24px rgba(0, 7, 45, 0.35); transition: box-shadow 0.6s var(--ease), transform 0.6s var(--ease); }
-@media (pointer: fine) { .pcard:hover .pcard__top { transform: translateY(-4px); box-shadow: 0 30px 60px -28px rgba(0, 7, 45, 0.45); } }
+.pcard__top { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 18px 40px -24px rgba(11, 20, 34, 0.35); transition: box-shadow 0.6s var(--ease), transform 0.6s var(--ease); }
+@media (pointer: fine) { .pcard:hover .pcard__top { transform: translateY(-4px); box-shadow: 0 30px 60px -28px rgba(11, 20, 34, 0.45); } }
 .badge {
-  background: rgba(0, 7, 45, 0.72); color: #fff;
+  background: rgba(11, 20, 34, 0.72); color: #fff;
   -webkit-backdrop-filter: var(--glass-blur-sm);
   backdrop-filter: var(--glass-blur-sm);
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -169,9 +169,9 @@ body { background: var(--c-cream); isolation: isolate; }
   backdrop-filter: var(--glass-blur);
   border: var(--glass-border);
   border-radius: 18px;
-  box-shadow: var(--glass-shine), 0 10px 30px -10px rgba(0, 7, 45, 0.35);
+  box-shadow: var(--glass-shine), 0 10px 30px -10px rgba(11, 20, 34, 0.35);
 }
-.pcard__quick-sizes button { background: rgba(255, 255, 255, 0.7); border-color: rgba(0, 7, 45, 0.1); border-radius: 10px; }
+.pcard__quick-sizes button { background: rgba(255, 255, 255, 0.7); border-color: rgba(11, 20, 34, 0.1); border-radius: 10px; }
 .pcard__plus {
   background: rgba(255, 255, 255, 0.6);
   -webkit-backdrop-filter: var(--glass-blur-sm);
@@ -186,20 +186,20 @@ body { background: var(--c-cream); isolation: isolate; }
   -webkit-backdrop-filter: blur(40px) saturate(180%);
   backdrop-filter: blur(40px) saturate(180%);
   border-left: var(--glass-border);
-  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.6), -30px 0 60px -30px rgba(0, 7, 45, 0.4);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.6), -30px 0 60px -30px rgba(11, 20, 34, 0.4);
 }
-.drawer-backdrop { background: rgba(0, 7, 45, 0.35); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.drawer-backdrop { background: rgba(11, 20, 34, 0.35); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .cart-item__img { box-shadow: var(--glass-shine); }
 .qty { background: var(--glass-light); border-radius: 999px; box-shadow: var(--glass-shine); }
 
 .toast {
-  background: rgba(0, 7, 45, 0.7);
+  background: rgba(11, 20, 34, 0.7);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   border: var(--glass-border-dark);
   box-shadow: var(--glass-shine-dark), var(--shadow-lg);
 }
-.modal { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgba(0, 7, 45, 0.35); }
+.modal { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgba(11, 20, 34, 0.35); }
 .modal__box {
   background: rgba(243, 245, 252, 0.78);
   -webkit-backdrop-filter: blur(30px) saturate(180%);
@@ -234,7 +234,7 @@ body { background: var(--c-cream); isolation: isolate; }
 }
 .value-card, .mv__card { border-radius: 28px; }
 .value-card:hover { background: rgba(243, 245, 252, 0.88); }
-.pdp__msg { background: linear-gradient(135deg, rgba(0, 7, 45, 0.92), rgba(10, 36, 114, 0.85)); border-radius: 24px; }
+.pdp__msg { background: linear-gradient(135deg, rgba(11, 20, 34, 0.92), rgba(34, 56, 90, 0.85)); border-radius: 24px; }
 
 /* Brillo que cruza las tarjetas de valores al pasar el mouse */
 .value-card { position: relative; overflow: hidden; }
@@ -248,8 +248,8 @@ body { background: var(--c-cream); isolation: isolate; }
 /* Secciones azules con luces para que el vidrio se vea */
 .section--dark, .hscroll {
   background:
-    radial-gradient(50vmax 40vmax at 15% 20%, rgba(19, 54, 240, 0.28), transparent 60%),
-    radial-gradient(40vmax 40vmax at 85% 80%, rgba(10, 36, 114, 0.5), transparent 60%),
+    radial-gradient(50vmax 40vmax at 15% 20%, rgba(74, 106, 149, 0.28), transparent 60%),
+    radial-gradient(40vmax 40vmax at 85% 80%, rgba(34, 56, 90, 0.5), transparent 60%),
     var(--c-black);
 }
 
@@ -262,3 +262,19 @@ body { background: var(--c-cream); isolation: isolate; }
   .drawer, .modal__box, .contact__item, .contact__form, .summary, .tabs, .pcard__quick { background: var(--c-cream) !important; }
   .header.is-scrolled .header__inner, .header-solid .header .header__inner, .mmenu, .toast { background: var(--c-black) !important; }
 }
+
+/* Tarjetas de valores con foto de fondo (inicio) */
+.value-card--photo { isolation: isolate; color: var(--c-cream); }
+.value-card__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform 1.2s var(--ease); }
+.value-card--photo::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 4, 32, 0.35) 0%, rgba(0, 4, 32, 0.05) 35%, rgba(0, 4, 32, 0.55) 62%, rgba(0, 4, 32, 0.92) 100%);
+}
+.value-card.value-card--photo:hover { background: transparent; color: var(--c-cream); }
+.value-card--photo:hover .value-card__img { transform: scale(1.07); }
+.value-card--photo p { opacity: 0.9; }
+.value-card--photo .value-card__num { color: var(--c-cream); text-shadow: 0 2px 10px rgba(0, 4, 32, 0.6); }
+
+/* ---------- Acento brasa (paleta hielo y pizarra) ---------- */
+.scroll-progress { background: var(--c-ember); }
+.cart-count { background: var(--c-ember); color: #fff; }

@@ -5,7 +5,9 @@
    (Cuando tengas pasarela de pago, se conecta aquí.)
    ========================================================= */
 (function () {
-  const { getProduct, money, media, COLORS, esc } = window.ELOHIM;
+  const { getProduct, money, media, COLORS, BASES, priceOf, esc } = window.ELOHIM;
+  // Tipo de camiseta de una línea del carrito (los carritos viejos no lo tenían)
+  const typeOf = (i) => i.type || getProduct(i.id).base;
   const KEY = "elohim_cart_v1";
   const root = document.documentElement;
 
@@ -25,18 +27,19 @@
     count: () => Cart.items().reduce((n, i) => n + i.qty, 0),
     // Si algún producto aún no tiene precio, el subtotal queda "por confirmar" (null)
     subtotal: () => Cart.items().reduce((s, i) => {
-      const price = getProduct(i.id).price;
+      const price = priceOf(getProduct(i.id), typeOf(i));
       return s === null || price === null ? null : s + price * i.qty;
     }, 0),
 
-    add(id, size, color, qty) {
+    add(id, size, color, qty, type) {
       const p = getProduct(id);
       if (!p || !p.stock) return;
+      type = p.types.includes(type) ? type : p.base;
       const items = load();
-      const key = id + "|" + size + "|" + color;
+      const key = id + "|" + type + "|" + size + "|" + color;
       const found = items.find((i) => i.key === key);
       if (found) found.qty += qty || 1;
-      else items.push({ key, id, size, color, qty: qty || 1 });
+      else items.push({ key, id, type, size, color, qty: qty || 1 });
       save(items);
       toast("¡Listo! Tu prenda se agregó al carrito.");
       const badge = document.querySelector("[data-cart-count]");
@@ -56,7 +59,7 @@
     orderMessage(customer) {
       const lines = Cart.items().map((i) => {
         const p = getProduct(i.id);
-        return "• " + i.qty + " x " + p.name + " — Talla " + i.size + ", " + COLORS[i.color].name + " — " + money(lineTotal(p, i.qty));
+        return "• " + i.qty + " x " + p.name + " (" + BASES[typeOf(i)].name + ") — Talla " + i.size + ", " + COLORS[i.color].name + " — " + money(lineTotal(i));
       });
       let msg = "Hola ELOHIM 👋, quiero hacer este pedido:\n\n" + lines.join("\n") + "\n\nSubtotal: " + money(Cart.subtotal());
       if (customer) {
@@ -88,7 +91,8 @@
   }
   window.toast = toast;
 
-  function lineTotal(p, qty) { return p.price === null ? null : p.price * qty; }
+  function lineTotal(i) { const price = priceOf(getProduct(i.id), typeOf(i)); return price === null ? null : price * i.qty; }
+  window.cartTypeOf = typeOf;
 
   /* ---------- HTML de una línea del carrito ---------- */
   function itemHTML(i) {
@@ -98,11 +102,11 @@
         '<a class="cart-item__img" href="producto.html?id=' + p.id + '">' + media(p, i.color, 0) + "</a>" +
         "<div>" +
           "<h4>" + esc(p.name) + "</h4>" +
-          '<p class="cart-item__meta">Talla ' + esc(i.size) + " · " + COLORS[i.color].name + "</p>" +
+          '<p class="cart-item__meta">' + esc(BASES[typeOf(i)].short) + " · Talla " + esc(i.size) + " · " + COLORS[i.color].name + "</p>" +
           '<div class="qty"><button type="button" aria-label="Restar" data-qty="' + i.key + '" data-step="-1">−</button><span>' + i.qty + '</span><button type="button" aria-label="Sumar" data-qty="' + i.key + '" data-step="1">+</button></div>' +
           '<div><button class="cart-item__remove" type="button" data-remove="' + i.key + '">Eliminar</button></div>' +
         "</div>" +
-        '<div class="cart-item__price">' + money(lineTotal(p, i.qty)) + "</div>" +
+        '<div class="cart-item__price">' + money(lineTotal(i)) + "</div>" +
       "</div>"
     );
   }
@@ -137,7 +141,7 @@
     const t = e.target;
     const add = t.closest("[data-add]");
     if (add) {
-      Cart.add(add.dataset.add, add.dataset.size, add.dataset.color, 1);
+      Cart.add(add.dataset.add, add.dataset.size, add.dataset.color, 1, add.dataset.type);
       const card = add.closest(".pcard");
       if (card) card.classList.remove("is-open");
       return;

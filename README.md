@@ -48,9 +48,22 @@ y abre http://localhost:8000
 | `checkout.js` | Checkout y envío del pedido (WhatsApp + correo) |
 | `probador.js` | Probador 3D (Three.js) |
 
+## Fotos (assets/img/)
+| Carpeta | Qué contiene |
+|---|---|
+| `productos/` | Fotos de catálogo (mockups frente + espalda) |
+| `lifestyle/` | Fotos con modelos (de la carpeta PICTURE). Van como 2.ª/3.ª foto en la ficha |
+| `banners/` | Artes de novedades (New/Woman Collection, Vuelve a estar disponible, Nuevo diseño, Gorras) |
+| `recortes/` | Camisetas sin fondo (PNG) para el slider del inicio |
+| `guia-*.jpg` | Guías de tallas Regular fit, Oversize y Acid Wash (salen en "Guía de tallas") |
+
+Campañas en la tienda: `tienda.html?tag=mujer`, `?tag=nueva`, `?tag=navidad` (campo `tags` en products.js).
+
 ## Pendiente por completar
 1. `js/config.js`: número de WhatsApp real (593…), correo, ciudad, horario.
-2. `js/products.js`: productos **reales** (los actuales son de ejemplo).
-3. Fotos: ponlas en `assets/img/` y agrégalas en `images` de cada producto.
-4. Logo: ruta en `logo` de `config.js`.
-5. Todo lo que esté entre `[corchetes]` (historia, envíos, pagos, políticas, guía de tallas).
+2. Precios: salen de `BASES` en `js/products.js` (Algodón $15, Regular $17, Oversize $20, Acid Wash $24, Gorra $14).
+   Cada diseño se puede pedir en los 4 tipos; en la tienda se reparten Oversize → Regular → Acid Wash → Algodón.
+   Falta la guía de tallas de la Camiseta Algodón 100% (`BASES.algodon.guide`).
+3. Fotos de catálogo (mockup) de: Rompan el techo, Jesus loves you, Corazón limpio, El amor de Cristo y Jesus is King verde (hoy usan solo fotos con modelo).
+4. Material de la gorra (`BASES.gorra.fabric`).
+5. Todo lo que esté entre `[corchetes]` (historia, envíos, pagos, políticas).

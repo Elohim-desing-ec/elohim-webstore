@@ -13,14 +13,16 @@ import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
 const E = window.ELOHIM;
-const { PRODUCTS, COLORS, BASES, COLLECTIONS, money, media, esc, sizesFor } = E;
+const { COLORS, BASES, COLLECTIONS, money, media, esc, sizesFor } = E;
+// En el probador solo prendas (las gorras y accesorios no se prueban en el maniquí)
+const PRODUCTS = E.PRODUCTS.filter((p) => p.category !== "accesorios");
 const root = document.querySelector("[data-vt]");
 
 /* ---------------------------------------------------------
    ESTADO
    --------------------------------------------------------- */
 const params = new URLSearchParams(location.search);
-const first = E.getProduct(params.get("id")) || PRODUCTS.find((p) => p.stock) || PRODUCTS[0];
+const first = PRODUCTS.find((p) => p.id === params.get("id")) || PRODUCTS.find((p) => p.stock) || PRODUCTS[0];
 const state = {
   gender: params.get("g") === "hombre" ? "hombre" : "mujer",
   productId: first.id,

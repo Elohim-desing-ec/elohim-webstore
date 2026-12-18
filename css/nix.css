@@ -1,0 +1,305 @@
+/* =========================================================
+   ELOHIM · CAPA "NIX" (todas las páginas)
+   Barra de navegación flotante, footer claro con letras
+   gigantes, tarjetas "Próximamente" y detalles generales
+   inspirados en la referencia NIX.
+   ========================================================= */
+
+/* ---------- 1. Barra de navegación ---------- */
+.header__link {
+  text-transform: none; letter-spacing: 0.01em;
+  font-size: 0.86rem; font-weight: 500;
+}
+.header__nav { gap: clamp(14px, 1.8vw, 28px); }
+.header__nav--right { margin-right: 10px; }
+.header__actions { gap: 8px; }
+.icon-btn { width: 38px; height: 38px; background: rgba(127, 140, 160, 0.16); transition: background 0.3s, transform 0.4s var(--ease); }
+.icon-btn:hover { background: rgba(127, 140, 160, 0.3); transform: translateY(-1px); }
+.icon-btn svg { width: 17px; height: 17px; }
+.cart-count { top: -3px; right: -3px; }
+
+/* Al bajar: barra flotante redondeada de lado a lado (como NIX) */
+.header.is-scrolled .header__inner,
+.header-solid .header .header__inner {
+  width: calc(100% - 20px); max-width: none;
+  border-radius: 16px;
+  padding-inline: clamp(16px, 2.2vw, 30px);
+  background: rgba(16, 24, 38, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 16px 40px -18px rgba(7, 13, 23, 0.6);
+}
+.header.is-scrolled .icon-btn, .header-solid .header .icon-btn { background: rgba(255, 255, 255, 0.08); }
+.header.is-scrolled .icon-btn:hover, .header-solid .header .icon-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.mmenu__links a:nth-child(8) span { transition-delay: 0.5s; }
+
+/* El ancla #lookbook no queda debajo de la barra */
+[id] { scroll-margin-top: calc(var(--header-h) + 20px); }
+
+/* ---------- 2. Botones tipo píldora ---------- */
+.btn { border-radius: 999px; }
+
+/* ---------- 3. Títulos de sección más contundentes ---------- */
+.section-head h2, .purpose h2, .hscroll__head h2 {
+  text-transform: uppercase; font-weight: 800; letter-spacing: -0.03em; line-height: 0.95;
+}
+.section-head h2 .serif, .purpose h2 .serif { text-transform: none; letter-spacing: -0.01em; font-weight: 400; }
+
+/* ---------- 4. Tarjetas de producto ---------- */
+.pcard__top { border-radius: 16px; }
+.badge { border-radius: 999px; }
+
+/* Tarjeta "Próximamente" */
+.soon-media {
+  position: relative; display: grid; place-items: center; aspect-ratio: 4 / 5;
+  background: radial-gradient(70% 60% at 50% 40%, #2a3d5c, #0f1828 75%);
+  color: var(--c-cream); overflow: hidden;
+}
+.soon-media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.08) 45%, transparent 60%);
+  background-size: 250% 100%; animation: shine 4s linear infinite;
+}
+.soon-media__flame {
+  width: 26%; aspect-ratio: 437 / 562; background: var(--c-ember);
+  -webkit-mask: url(../assets/img/llama-logo.png) center / contain no-repeat;
+          mask: url(../assets/img/llama-logo.png) center / contain no-repeat;
+  filter: drop-shadow(0 0 18px rgba(255, 90, 31, 0.55));
+  transition: transform 0.8s var(--ease);
+}
+.pcard--soon:hover .soon-media__flame { transform: scale(1.08) translateY(-4px); }
+.soon-media__name {
+  position: absolute; left: 0; right: 0; bottom: 14%; text-align: center;
+  font-weight: 800; font-size: clamp(0.9rem, 1.4vw, 1.2rem); letter-spacing: -0.01em; text-transform: uppercase; opacity: 0.9;
+}
+.badge--soon, .pcard .badge--soon { position: absolute; top: 14px; bottom: auto; left: 14px; z-index: 2; background: var(--c-ember); color: #fff; }
+.pcard__soon-note { font-size: var(--fs-xs); color: var(--c-gray); }
+
+/* ---------- 5. Footer claro con letras gigantes ---------- */
+.footer { background: var(--c-cream); color: var(--c-gray); padding-top: clamp(48px, 7vw, 96px); }
+.footer h4 { color: var(--c-black); }
+.footer a:hover { color: var(--c-black); }
+.footer__logo { filter: brightness(0); opacity: 0.88; }
+.footer__brand .footer__slogan { color: var(--c-black); }
+.footer__top { border-bottom-color: var(--c-line); }
+.footer__social a { border-color: var(--c-line); color: var(--c-black); }
+.footer__social a:hover { background: var(--c-black); color: var(--c-cream); border-color: var(--c-black); }
+.footer__bottom { border-top-color: var(--c-line); }
+.footer ul small { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-ember); margin-left: 4px; }
+
+.footer__news {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px;
+  padding: clamp(22px, 3vw, 34px) clamp(22px, 3vw, 40px); margin-bottom: clamp(48px, 6vw, 80px);
+  border-radius: 24px; background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 20px 50px -30px rgba(11, 20, 34, 0.35);
+}
+.footer__news .eyebrow { color: var(--c-beige-2); }
+.footer__news-title { margin-top: 8px; color: var(--c-black); font-weight: 700; font-size: clamp(1.05rem, 0.9rem + 0.8vw, 1.5rem); letter-spacing: -0.01em; max-width: 30ch; }
+.footer__news-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.footer__pill {
+  display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px;
+  border: 1px solid var(--c-line); color: var(--c-black); font-size: var(--fs-sm); font-weight: 600;
+  transition: transform 0.4s var(--ease), background 0.3s, color 0.3s;
+}
+.footer__pill svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.footer__pill:hover { transform: translateY(-2px); }
+.footer__pill--dark { background: var(--c-black); color: var(--c-cream); border-color: var(--c-black); }
+.footer .footer__pill--dark:hover { color: var(--c-cream); background: var(--c-ember); border-color: var(--c-ember); }
+
+.footer__stage {
+  --fs: clamp(5.5rem, 26.5vw, 30rem);
+  position: relative; overflow: hidden; user-select: none; pointer-events: none;
+  padding-top: calc(var(--fs) * 0.5);
+}
+.footer__word {
+  height: calc(var(--fs) * 0.56); overflow: hidden;
+  font-weight: 800; font-size: var(--fs); line-height: 0.74; letter-spacing: -0.055em;
+  text-align: center; white-space: nowrap; color: var(--c-slate);
+  padding-top: calc(var(--fs) * 0.012);
+}
+.footer__figs { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--fs) * 0.5 + 2px); }
+.footer__figs img {
+  position: absolute; bottom: 0; left: var(--x); height: var(--h); width: auto;
+  transform: translate(-50%, var(--drop, 0%));
+  filter: drop-shadow(0 10px 12px rgba(11, 20, 34, 0.25));
+}
+.js .footer__figs img { opacity: 0; transform: translate(-50%, calc(var(--drop, 0%) + 30%)); transition: opacity 0.8s var(--ease), transform 1s var(--ease); transition-delay: calc(var(--i) * 0.12s); }
+.js .footer__stage.is-in .footer__figs img { opacity: 1; transform: translate(-50%, var(--drop, 0%)); }
+
+@media (max-width: 860px) {
+  .footer__news { flex-direction: column; align-items: flex-start; }
+}
+.collection-row__media { border-radius: 24px; overflow: hidden; }
+
+/* =========================================================
+   6. PÁGINAS INTERNAS · misma temática del inicio
+   ========================================================= */
+
+/* ---------- Encabezado de página: azul noche, brillo y letra gigante ---------- */
+.page-hero {
+  isolation: isolate;
+  background: radial-gradient(70% 110% at 85% -10%, #2a3d5c 0%, #16243a 38%, var(--c-black) 75%);
+  border-radius: 0 0 clamp(24px, 3vw, 44px) clamp(24px, 3vw, 44px);
+}
+.page-hero::after {
+  content: ""; position: absolute; z-index: -1; right: -10%; bottom: -60%; width: 70%; aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgba(255, 90, 31, 0.16), rgba(74, 106, 149, 0.12) 55%, transparent);
+  filter: blur(10px); pointer-events: none; animation: heroGlow 7s ease-in-out infinite alternate;
+}
+@keyframes heroGlow { to { transform: translate(-6%, -8%) scale(1.1); } }
+.page-hero__giant { -webkit-text-stroke: 1px rgba(159, 180, 207, 0.18); z-index: 0; }
+.page-hero .container { position: relative; z-index: 2; }
+.page-hero h1 { letter-spacing: -0.05em; }
+.page-hero h1 .serif { color: var(--c-slate); }
+.page-hero .breadcrumb {
+  display: inline-flex; padding: 8px 16px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.page-hero .breadcrumb span:last-child { color: var(--c-ember); }
+
+/* Con foto de fondo (tienda, nosotros, contacto, ayuda) */
+.page-hero--photo { min-height: clamp(440px, 66vh, 680px); display: grid; align-items: end; }
+.page-hero__bg {
+  position: absolute; inset: 0; z-index: -2; background-size: cover; background-repeat: no-repeat;
+  transform-origin: 70% 30%; animation: heroZoom 16s ease-out forwards;
+}
+.page-hero--photo::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(11, 20, 34, 0.96) 0%, rgba(11, 20, 34, 0.82) 36%, rgba(11, 20, 34, 0.2) 78%, rgba(11, 20, 34, 0.35) 100%),
+    linear-gradient(0deg, rgba(11, 20, 34, 0.7) 0%, transparent 45%);
+}
+@keyframes heroZoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+.page-hero--photo .page-hero__giant { -webkit-text-stroke: 1px rgba(238, 241, 245, 0.22); }
+
+/* Colecciones: camisetas flotando a la derecha */
+.page-hero__art { position: absolute; z-index: 1; right: clamp(10px, 6vw, 110px); bottom: 8%; width: clamp(220px, 34vw, 520px); aspect-ratio: 1.25; pointer-events: none; }
+.page-hero__art img { position: absolute; width: 62%; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.5)); animation: floatY 7s ease-in-out infinite; }
+.page-hero__art img:first-child { left: 0; bottom: 0; rotate: -6deg; }
+.page-hero__art img:last-child { right: 0; top: 0; rotate: 5deg; animation-delay: -3.5s; }
+@keyframes floatY { 50% { translate: 0 -12px; } }
+
+/* Encabezado pequeño (carrito, checkout, favoritos, pedidos, probador) */
+.page-hero--sm .page-hero__giant { font-size: clamp(5rem, 16vw, 15rem); }
+
+/* ---------- Títulos de sección: mayúsculas y peso fuerte en todas las páginas ---------- */
+main h2[data-split] { text-transform: uppercase; font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; }
+main h2[data-split] .serif { text-transform: none; font-weight: 400; letter-spacing: -0.01em; color: var(--c-beige-2); }
+.section--dark h2[data-split] .serif, .cta-band h2[data-split] .serif { color: var(--c-slate); }
+.eyebrow::before { background: var(--c-ember) !important; }
+
+/* ---------- Tienda ---------- */
+.shop-toolbar { padding: 14px 16px; border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 22px; background: rgba(255, 255, 255, 0.55); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 18px 40px -30px rgba(11, 20, 34, 0.35); }
+.chip { border-radius: 999px; font-weight: 600; transition: background 0.3s, color 0.3s, transform 0.4s var(--ease); }
+.chip:hover { transform: translateY(-1px); }
+.chip.is-active { background: var(--c-black); color: var(--c-cream); box-shadow: inset 0 -2px 0 var(--c-ember); }
+.select select, .shop-search input { border-radius: 999px; }
+.shop-count { font-variant-numeric: tabular-nums; }
+
+/* ---------- Ficha de producto ---------- */
+.pdp__main, .pdp__thumb { border-radius: 22px; }
+.pdp__main { box-shadow: 0 30px 60px -40px rgba(11, 20, 34, 0.5); }
+.pdp__title { text-transform: uppercase; font-weight: 800; letter-spacing: -0.035em; line-height: 0.95; }
+.type-btn, .size-btn, .color-btn { transition: transform 0.3s var(--ease), background 0.3s, color 0.3s, border-color 0.3s; }
+.type-btn { border-radius: 16px; }
+.type-btn.is-active, .size-btn.is-active { box-shadow: inset 0 -2px 0 var(--c-ember); }
+.size-btn:hover, .type-btn:hover { transform: translateY(-1px); }
+.btn--olive { background: var(--c-ember); border-color: var(--c-ember); color: #fff; box-shadow: 0 14px 30px -14px rgba(255, 90, 31, 0.8); }
+.btn--olive:hover { color: #fff; filter: brightness(1.06); }
+
+/* ---------- Colecciones: camiseta flotando sobre azul noche ---------- */
+.collection-row__media--art { background: radial-gradient(75% 70% at 50% 45%, #2a3d5c 0%, #16243a 45%, var(--c-black) 100%); container-type: inline-size; isolation: isolate; }
+.collection-row__media--art > img.art { position: relative; inset: auto; width: 60%; height: auto; object-fit: contain; filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.5)); transition: transform 0.9s var(--ease); }
+.collection-row__media--art:hover > img.art { transform: scale(1.06) rotate(-2deg); }
+.collection-row__word {
+  position: absolute; z-index: -1; left: 0; right: 0; top: 50%; translate: 0 -50%; text-align: center; white-space: nowrap;
+  font-weight: 800; font-size: 22cqw; letter-spacing: -0.05em; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px rgba(159, 180, 207, 0.25);
+}
+.collection-row__num {
+  font-family: inherit; font-style: normal; font-weight: 800; font-size: clamp(2.6rem, 5vw, 4.6rem); line-height: 1; letter-spacing: -0.04em;
+  color: transparent; -webkit-text-stroke: 1px var(--c-beige-2);
+}
+.collection-row h2 { text-transform: uppercase; }
+.collection-row__verse { color: var(--c-ember); }
+
+/* ---------- Bloque final oscuro con brillo (colecciones, nosotros) ---------- */
+.cta-band { position: relative; overflow: hidden; isolation: isolate; margin: 0 clamp(10px, 1.4vw, 20px) clamp(20px, 3vw, 40px); border-radius: clamp(24px, 3vw, 40px); background: linear-gradient(180deg, #16243a 0%, var(--c-black) 100%); color: var(--c-cream); }
+.cta-band::after { content: ""; position: absolute; z-index: -1; left: 50%; bottom: -55%; width: 110%; aspect-ratio: 2 / 1; translate: -50% 0; background: radial-gradient(closest-side, rgba(255, 90, 31, 0.24), rgba(74, 106, 149, 0.16) 55%, transparent); filter: blur(16px); animation: heroGlow 7s ease-in-out infinite alternate; }
+.cta-band .eyebrow { color: var(--c-slate); }
+.cta-band .muted { color: rgba(232, 236, 241, 0.72) !important; }
+.cta-band .btn { background: var(--c-ember); border-color: var(--c-ember); color: #fff; }
+.cta-band .btn.btn--outline { background: transparent; border-color: rgba(232, 236, 241, 0.45); color: var(--c-cream); }
+.cta-band .btn:hover { color: #fff; }
+
+/* ---------- Nosotros ---------- */
+.about-split h2 { text-transform: uppercase; }
+.about-split__media { border-radius: 28px; box-shadow: 0 40px 70px -45px rgba(11, 20, 34, 0.6); }
+.mv__card { background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.01)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform 0.6s var(--ease), border-color 0.4s; }
+.mv__card:hover { transform: translateY(-6px); border-color: rgba(255, 90, 31, 0.4); }
+.values-grid__item span { font-family: inherit; font-style: normal; font-weight: 800; font-size: 2.4rem; line-height: 1; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px var(--c-beige-2); }
+.values-grid__item:hover span { -webkit-text-stroke-color: var(--c-ember); }
+
+/* ---------- Contacto y ayuda ---------- */
+.contact h2, .faq__side h2 { text-transform: uppercase; }
+.contact__item i { background: linear-gradient(140deg, #22385a, var(--c-black)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15); transition: background 0.3s; }
+a.contact__item:hover i { background: var(--c-ember); }
+a.contact__item:hover { border-color: rgba(255, 90, 31, 0.5); }
+.acc-btn { transition: color 0.3s; }
+.acc-btn:hover { color: var(--c-beige-2); }
+.acc-item.is-open .acc-btn, .acc-btn[aria-expanded="true"] { color: var(--c-black); }
+.acc-btn[aria-expanded="true"] i::before, .acc-btn[aria-expanded="true"] i::after { background: var(--c-ember); }
+
+/* ---------- Políticas ---------- */
+.policy__nav { padding: 10px; border-radius: 22px; background: rgba(255, 255, 255, 0.6); border: 1px solid rgba(255, 255, 255, 0.85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.policy__nav a { padding: 10px 14px; border-radius: 999px; transition: background 0.3s, color 0.3s; }
+.policy__nav a:hover { background: var(--c-black); color: var(--c-cream); }
+.policy__content h2 { text-transform: uppercase; font-weight: 800; letter-spacing: -0.03em; }
+
+/* ---------- Carrito, checkout, pedidos ---------- */
+.summary, .co-summary { box-shadow: 0 30px 60px -45px rgba(11, 20, 34, 0.5); }
+.co-step__num { background: var(--c-ember) !important; color: #fff !important; }
+.co-option { border-radius: 18px; transition: border-color 0.3s, transform 0.4s var(--ease); }
+.co-option:hover { transform: translateY(-1px); }
+
+/* Estado vacío: tarjeta de vidrio con la llama */
+.empty-state {
+  position: relative; max-width: 520px; margin-inline: auto; padding: 56px 28px; border-radius: 28px;
+  background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 30px 60px -45px rgba(11, 20, 34, 0.45);
+}
+.empty-state::before {
+  content: ""; width: 44px; aspect-ratio: 437 / 562; background: var(--c-ember);
+  -webkit-mask: url(../assets/img/llama-logo.png) center / contain no-repeat;
+          mask: url(../assets/img/llama-logo.png) center / contain no-repeat;
+  filter: drop-shadow(0 0 14px rgba(255, 90, 31, 0.5));
+}
+.empty-state svg { display: none; }
+
+@media (max-width: 860px) {
+  .page-hero--photo { min-height: 420px; }
+  .page-hero--photo::before { background: linear-gradient(0deg, rgba(11, 20, 34, 0.97) 0%, rgba(11, 20, 34, 0.75) 45%, rgba(11, 20, 34, 0.25) 100%); }
+  .page-hero__art { opacity: 0.35; width: 70vw; right: -10vw; bottom: auto; top: calc(var(--header-h) + 20px); }
+  .shop-toolbar { border-radius: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-hero::after, .page-hero__bg, .page-hero__art img, .cta-band::after { animation: none; }
+}
+
+/* ---------- 7. Ajuste a cualquier pantalla ----------
+   Los hijos de las rejillas pueden encogerse (si no, el contenido las ensancha y se corta en celular). */
+.pdp > *, .contact > *, .checkout > *, .cart-page > *, .faq > *, .policy > *, .about-split > *,
+.newcol__grid > *, .acc__grid > *, .collection-row > *, .co-summary, .summary, .contact__form, .form__row > * { min-width: 0; }
+.cart-item > *, .co-item > * { min-width: 0; }
+.pdp__title, .collection-row h2, .page-hero h1, main h2[data-split] { overflow-wrap: anywhere; hyphens: manual; }
+img, svg, video, canvas { max-width: 100%; }
+@media (max-width: 420px) {
+  .page-hero h1 { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+  .collection-row h2 { font-size: clamp(2.4rem, 13vw, 3.4rem); }
+  .drop__clock strong { font-size: clamp(1.8rem, 10vw, 2.6rem); }
+  .drop__clock span { letter-spacing: 0.08em; font-size: 10px; }
+  .stat strong { font-size: clamp(2.4rem, 13vw, 3.2rem); }
+  .footer__news-actions, .footer__news-actions .footer__pill { width: 100%; justify-content: center; }
+}

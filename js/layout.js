@@ -6,14 +6,16 @@
 (function () {
   const CFG = window.ELOHIM_CONFIG;
 
+  // side: "left" (izquierda del logo) · "right" (derecha) · sin side = solo en el menú del celular
   const NAV = [
-    { href: "index.html",       label: "Inicio" },
-    { href: "tienda.html",      label: "Tienda" },
-    { href: "probador.html",    label: "Probador 3D" },
-    { href: "colecciones.html", label: "Colecciones" },
-    { href: "nosotros.html",    label: "Nosotros" },
-    { href: "faq.html",         label: "FAQ", mobileOnly: true },
-    { href: "contacto.html",    label: "Contacto" }
+    { href: "index.html",          label: "Inicio" },
+    { href: "tienda.html",         label: "Tienda",      side: "left" },
+    { href: "colecciones.html",    label: "Colecciones", side: "left" },
+    { href: "probador.html",       label: "Probador 3D", side: "left" },
+    { href: "index.html#lookbook", label: "Lookbook",    side: "left" },
+    { href: "nosotros.html",       label: "Nosotros",    side: "right" },
+    { href: "faq.html",            label: "Ayuda",       side: "right" },
+    { href: "contacto.html",       label: "Contacto" }
   ];
 
   const ICONS = {
@@ -59,13 +61,13 @@
     '<header class="header" id="header">' +
       '<div class="container header__inner">' +
         '<nav class="header__nav" aria-label="Principal">' +
-          NAV.filter((n) => !n.mobileOnly).slice(0, 3).map((n) => '<a class="header__link' + (isActive(n.href) ? " is-active" : "") + '" href="' + n.href + '">' + n.label + "</a>").join("") +
+          NAV.filter((n) => n.side === "left").map((n) => '<a class="header__link' + (isActive(n.href) ? " is-active" : "") + '" href="' + n.href + '">' + n.label + "</a>").join("") +
         "</nav>" +
         '<button class="header__burger" type="button" aria-label="Abrir menú" aria-expanded="false" data-menu-toggle><span></span><span></span></button>' +
         '<a class="header__logo" href="index.html" aria-label="ELOHIM, inicio">' + logoHTML + "</a>" +
         '<div class="header__actions">' +
-          '<nav class="header__nav" aria-label="Secundario" style="margin-right:14px">' +
-            NAV.filter((n) => !n.mobileOnly).slice(3).map((n) => '<a class="header__link' + (isActive(n.href) ? " is-active" : "") + '" href="' + n.href + '">' + n.label + "</a>").join("") +
+          '<nav class="header__nav header__nav--right" aria-label="Secundario">' +
+            NAV.filter((n) => n.side === "right").map((n) => '<a class="header__link' + (isActive(n.href) ? " is-active" : "") + '" href="' + n.href + '">' + n.label + "</a>").join("") +
           "</nav>" +
           '<button class="icon-btn" type="button" aria-label="Buscar" data-search-open>' + ICONS.search + "</button>" +
           '<a class="icon-btn" href="favoritos.html" aria-label="Favoritos">' + ICONS.heart + '<span class="cart-count" data-fav-count>0</span></a>' +
@@ -113,6 +115,14 @@
   const year = new Date().getFullYear();
   const footer =
     '<footer class="footer">' +
+      '<div class="container footer__news">' +
+        '<div><span class="eyebrow">Entérate antes que todos</span>' +
+        '<p class="footer__news-title">Nuevos drops, reposiciones y mensajes, primero a ti.</p></div>' +
+        '<div class="footer__news-actions">' +
+          '<a class="footer__pill footer__pill--dark" href="' + window.waLink("Hola ELOHIM, quiero enterarme de los próximos lanzamientos 🙌") + '" target="_blank" rel="noopener">Avísame por WhatsApp ' + ICONS.arrow + "</a>" +
+          '<a class="footer__pill" href="' + CFG.instagramUrl + '" target="_blank" rel="noopener">Seguir @' + CFG.instagram + "</a>" +
+        "</div>" +
+      "</div>" +
       '<div class="container">' +
         '<div class="footer__top">' +
           '<div class="footer__brand">' +
@@ -127,11 +137,12 @@
           "</div>" +
           "<div><h4>Tienda</h4><ul>" +
             '<li><a href="tienda.html">Toda la tienda</a></li>' +
-            '<li><a href="tienda.html?cat=oversize">Camisetas oversize</a></li>' +
-            '<li><a href="probador.html">Probador 3D</a></li>' +
-            '<li><a href="tienda.html?col=reino">Colección Reino</a></li>' +
-            '<li><a href="tienda.html?col=identidad">Colección Identidad</a></li>' +
-            '<li><a href="tienda.html?col=gracia">Colección Gracia</a></li>' +
+            '<li><a href="tienda.html?cat=oversize">Camisetas Oversize</a></li>' +
+            '<li><a href="tienda.html?cat=regular">Camisetas Regular Fit</a></li>' +
+            '<li><a href="tienda.html?cat=acidwash">Camisetas Acid Wash</a></li>' +
+            '<li><a href="tienda.html?cat=algodon">Camisetas Algodón 100%</a></li>' +
+            '<li><a href="tienda.html?cat=buzos">Buzos y hoodies <small>próximamente</small></a></li>' +
+            '<li><a href="tienda.html?cat=accesorios">Accesorios</a></li>' +
           "</ul></div>" +
           "<div><h4>Ayuda</h4><ul>" +
             '<li><a href="pedido.html">Mis pedidos</a></li>' +
@@ -144,12 +155,13 @@
           "<div><h4>ELOHIM</h4><ul>" +
             '<li><a href="nosotros.html">Nosotros</a></li>' +
             '<li><a href="colecciones.html">Colecciones</a></li>' +
+            '<li><a href="probador.html">Probador 3D</a></li>' +
+            '<li><a href="index.html#lookbook">Lookbook</a></li>' +
             '<li><a href="' + CFG.instagramUrl + '" target="_blank" rel="noopener">@' + CFG.instagram + "</a></li>" +
             '<li><a href="' + window.waLink() + '" target="_blank" rel="noopener">WhatsApp ' + CFG.whatsappDisplay + "</a></li>" +
           "</ul></div>" +
         "</div>" +
       "</div>" +
-      '<div class="footer__giant" aria-hidden="true">ELOHIM</div>' +
       '<div class="container footer__bottom">' +
         "<span>© " + year + " ELOHIM · Ropa cristiana con propósito</span>" +
         '<nav><a href="politicas.html#privacidad">Privacidad</a><a href="politicas.html#terminos">Términos</a><a href="politicas.html#envios">Envíos</a></nav>' +

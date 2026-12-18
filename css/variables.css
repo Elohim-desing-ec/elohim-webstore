@@ -1,26 +1,29 @@
 /* =========================================================
    ELOHIM · VARIABLES (colores, tipografías, medidas)
    Cambia aquí la identidad visual de toda la web.
-   Paleta oficial: #00072d · #051650 · #0a2472 · #123499 · #dfe3f5
-   Secundarios: #1a45c4 · #1336f0 · #0a14b0 · #000420
+   Paleta actual: hielo #eef1f5 · neblina #dde3ea · pizarra #8ea5c3
+   navy #0b1422 · brasa #ff5a1f (acento)
    ========================================================= */
 :root {
-  /* Paleta de marca (Guía ELOHIM) */
-  --c-black: #00072d;      /* Rich Black (azul noche) */
-  --c-black-2: #000420;    /* Azul casi negro */
+  /* Paleta "hielo y pizarra" (inspirada en la referencia NIX).
+     Paleta anterior de la guía: #00072d · #051650 · #0a2472 · #123499 · #dfe3f5 · #1336f0 */
+  --c-black: #0b1422;      /* Navy noche (fondos oscuros) */
+  --c-black-2: #070d17;    /* Casi negro azulado (footer) */
   --c-white: #ffffff;
-  --c-cream: #f3f5fc;      /* Blanco azulado (fondo claro) */
-  --c-cream-2: #dfe3f5;    /* White de la paleta */
-  --c-beige: #5b7cff;      /* Azul brillante claro (acento sobre fondo oscuro) */
-  --c-beige-2: #123499;    /* Caribbean (acento sobre fondo claro) */
-  --c-olive: #1336f0;      /* Azul eléctrico (botones de acción) */
-  --c-gray: #5d6382;
-  --c-line: rgba(0, 7, 45, 0.12);
+  --c-cream: #eef1f5;      /* Hielo (fondo claro) */
+  --c-cream-2: #dde3ea;    /* Neblina */
+  --c-beige: #9fb4cf;      /* Pizarra clara (acento sobre fondo oscuro) */
+  --c-beige-2: #4a6a95;    /* Pizarra profunda (acento sobre fondo claro) */
+  --c-olive: #22385a;      /* Pizarra navy (botones de acción) */
+  --c-gray: #5e6b7e;
+  --c-line: rgba(11, 20, 34, 0.12);
   --c-line-light: rgba(255, 255, 255, 0.14);
   --c-danger: #c2334d;
-  --c-navy-2: #051650;     /* Dark */
-  --c-navy-3: #0a2472;     /* Bangladesh */
-  --c-navy-4: #0a14b0;     /* Azul profundo */
+  --c-navy-2: #16243a;     /* Navy */
+  --c-navy-3: #6f8bb0;     /* Pizarra media */
+  --c-navy-4: #22385a;     /* Pizarra navy */
+  --c-slate: #8ea5c3;      /* Pizarra (secciones de color) */
+  --c-ember: #ff5a1f;      /* Brasa: el acento de la llama, úsalo poco */
 
   /* Tipografías */
   --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;

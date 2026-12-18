@@ -23,16 +23,19 @@
       root.classList.add("is-loaded");
     } else {
       const start = performance.now();
+      let done = false;
       const finish = () => {
-        const wait = Math.max(0, 1900 - (performance.now() - start));
+        if (done) return;
+        done = true;
+        const wait = Math.max(0, 2350 - (performance.now() - start)); // tiempo para ver el logo
         setTimeout(() => {
           root.classList.add("is-loaded");
-          setTimeout(() => pre.classList.add("is-gone"), 1400);
+          setTimeout(() => pre.classList.add("is-gone"), 850);
         }, wait);
       };
       if (document.readyState === "complete") finish();
       else window.addEventListener("load", finish);
-      setTimeout(finish, 4000); // por si alguna imagen tarda demasiado
+      setTimeout(finish, 3500); // por si alguna imagen tarda demasiado
     }
   } else {
     root.classList.add("is-loaded");
@@ -67,11 +70,14 @@
   document.querySelectorAll("[data-split]").forEach(splitWords);
 
   /* ---------- 3. Aparición al hacer scroll ---------- */
+  // Los bloques con efecto "cortina" (data-reveal="clip") empiezan recortados a área cero,
+  // y Chrome los mide así: por eso basta con que toquen la pantalla (ratio 0) para mostrarlos.
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
-      if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
+      const clip = en.target.dataset.reveal === "clip";
+      if (en.isIntersecting && (clip || en.intersectionRatio >= 0.12)) { en.target.classList.add("is-in"); io.unobserve(en.target); }
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+  }, { threshold: [0, 0.12], rootMargin: "0px 0px -6% 0px" });
 
   function refresh() {
     document.querySelectorAll("[data-reveal]:not(.is-in), [data-split]:not(.is-in):not([data-split-manual])").forEach((el) => {

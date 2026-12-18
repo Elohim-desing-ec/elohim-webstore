@@ -27,6 +27,10 @@ window.ELOHIM_CONFIG = {
   city: "Envíos a todo Ecuador 🇪🇨",
   // Barra superior de anuncios (déjala vacía "" para ocultarla)
   announcement: "🚚 ENVÍOS A TODO ECUADOR",
+
+  // PRÓXIMO LANZAMIENTO (cuenta regresiva del inicio).
+  // ⚠️ Fecha de ejemplo: cámbiala por la real. Formato: "AAAA-MM-DDTHH:MM:00-05:00" (hora de Ecuador).
+  drop: { name: "Drop 002", date: "2027-01-17T19:00:00-05:00" },
   hours: "[días y horas de atención]",
 
   currency: "USD",
